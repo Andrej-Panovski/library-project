@@ -7,7 +7,7 @@ class DB{
     private PDO $connection;
 
     private function __construct(){
-        $dsn = 'mysql:host=localhost;dbname=brainster-library';
+        $dsn = 'mysql:host=localhost;dbname=brainster_library';
         $username = 'root';
         $password = '';
         $pdo = new PDO($dsn, $username, $password, [
