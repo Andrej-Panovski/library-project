@@ -27,6 +27,7 @@ class Author{
     public function getAllAuthors(){
         $query = "SELECT * FROM {$this->table} WHERE is_deleted IS NULL";
         $stmt = $this->connection->prepare($query);
+        $stmt->execute();
 
         return $stmt->fetchAll();
     }
@@ -47,6 +48,18 @@ class Author{
         $stmt->execute();
 
         return $stmt->fetch();
+    }
+
+    public function getAuthorIdByName($fullName){
+        list($firstName, $lastName) = explode(' ', $fullName, 2);
+        $query = "SELECT id FROM {$this->table} WHERE first_name = :firstName AND last_name = :lastName";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':firstName', $firstName);
+        $stmt->bindParam(':lastName', $lastName);
+        $stmt->execute();
+        $author = $stmt->fetch();
+
+        return $author['id'];
     }
 
     public function updateAuthor($authorId, $firstName, $lastName, $shortBio){
