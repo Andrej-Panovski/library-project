@@ -28,15 +28,22 @@ class Book{
     }
 
     public function getAllBooks(){
-        $query = "SELECT * FROM {$this->table}";
+        $query = "SELECT * FROM {$this->table} WHERE is_deleted IS NULL";
         $stmt = $this->connection->prepare($query);
+        $stmt->execute();
 
         return $stmt->fetchAll();
     }
 
     public function updateBook($bookId, $title, $authorId, $categoryId, $releaseDate, $numPages, $imageUrl){
         $query = "UPDATE {$this->table} 
-        SET title = :title, author_id = :authorId, category_id = :categoryId, release_date = :releaseDate, num_of_pages = :numPages, image = :imageUrl WHERE id = :bookId AND is_deleted IS NULL";
+        SET title = :title, 
+        author_id = :authorId, 
+        category_id = :categoryId, 
+        release_date = :releaseDate, 
+        num_of_pages = :numPages, 
+        image = :imageUrl
+        WHERE id = :bookId AND is_deleted IS NULL";
         $stmt = $this->connection->prepare($query);
         $stmt->bindParam(':bookId', $bookId);
         $stmt->bindParam(':title', $title);
