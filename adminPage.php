@@ -9,6 +9,9 @@ $allAuthors = $authors->getAllAuthors();
 $categories = new Category();
 $allCategories = $categories->getAllCategories();
 
+$books = new Book();
+$allBooks = $books->getAllBooks();
+
 ?>
 
 
@@ -32,9 +35,11 @@ $allCategories = $categories->getAllCategories();
             crossorigin="anonymous"
         />
         <style>
+          /*
       .centered-form {
         height: 80vh;
       }
+        */
       img {
         width: 15%;
       }
@@ -60,11 +65,13 @@ $allCategories = $categories->getAllCategories();
     </div>
 
     
-      <div id="authorSection" class="container-fluid d-flex justify-content-around align-items-center centered-form d-none ">
+      <!-- authors managment -->
+      <div id="authorSection" class="container-fluid d-flex justify-content-evenly align-items-center centered-form  d-none">
+        <!--adding a new author -->
         <form
           action="addAuthor.php"
           method="POST"
-          class="bg-light text-dark col-md-3 p-5 rounded"
+          class="bg-light text-dark col-md-5 p-5 rounded"
         >
           <h1 class="mb-5 text-center">Add a new author!</h1>
           <small><?= isset($_SESSION['successCreateAuthor']) ? $_SESSION['successCreateAuthor'] : ''; 
@@ -108,13 +115,86 @@ $allCategories = $categories->getAllCategories();
           </div>
           <button type="submit" class="btn btn-primary">Add author</button>
         </form>
+
+        <!-- editing and deleting an existing author -->
+        <form
+          action="editAuthor.php"
+          method="POST"
+          class="bg-light text-dark col-md-5 p-5 rounded"
+        >
+          <h1 class="mb-5 text-center">Edit existing author</h1>
+
+          <small><?= isset($_SESSION['successEditAuthor']) ? $_SESSION['successEditAuthor'] : ''; 
+          unset($_SESSION['successEditAuthor']);?></small>
+
+          <small><?= isset($_SESSION['successDeleteAuthor']) ? $_SESSION['successDeleteAuthor'] : ''; 
+          unset($_SESSION['successDeleteAuthor']);?></small>
+          
+
+          <div class="mb-3">
+          <label class="form-label fw-bold" for="editAuthorSelect">Author</label>
+          <select class="form-select" aria-label="Default select example" name="editAuthorSelect" id="editAuthorSelect">
+            <option value="" disabled selected>Select an author</option>
+            <?php            
+             foreach($allAuthors as $author) :?>
+            <option value="<?= $author['id']; ?>"><?=$author['id'] . '. ' . $author['first_name'] . ' ' . $author['last_name'] ?></option>
+            <?php endforeach; ?>
+            <small><?= isset($_SESSION['errorEditAuthor']['editAuthorSelect']) ? $_SESSION['errorEditAuthor']['editAuthorSelect'] : '';
+            unset($_SESSION['errorEditAuthor']['editAuthorSelect']); ?></small>
+
+            <small><?= isset($_SESSION['errorDeleteAuthor']['editAuthorSelect']) ? $_SESSION['errorDeleteAuthor']['editAuthorSelect'] : '';
+            unset($_SESSION['errorDeleteAuthor']['editAuthorSelect']); ?></small>
+          </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="editFirstName" class="form-label fw-bold text-start"
+              >First name</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="editFirstName"
+              name="editFirstName"
+            />
+            <small><?= isset($_SESSION['errorEditAuthor']['editFirstName']) ? $_SESSION['errorEditAuthor']['editFirstName'] : '';
+            unset($_SESSION['errorEditAuthor']['editFirstName']);
+             ?></small>
+          </div>
+          <div class="mb-3">
+            <label for="editLastName" class="form-label fw-bold text-start"
+            >Last name</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="editLastName"
+              name="editLastName"
+              />
+              <small><?= isset($_SESSION['errorEditAuthor']['editLastName']) ? $_SESSION['errorEditAuthor']['editLastName'] : '';
+            unset($_SESSION['errorEditAuthor']['editLastName']); ?></small>
+          </div>
+
+          <div class="mb-3">
+            <label for="editShortBio" class="form-label fw-bold text-start"
+              >Short bio</label
+              >
+            <textarea class="form-control" name="editShortBio" id="editShortBio"></textarea>
+            <small><?= isset($_SESSION['errorEditAuthor']['editShortBio']) ? $_SESSION['errorEditAuthor']['editShortBio'] : '';
+            unset($_SESSION['errorEditAuthor']['editShortBio']); ?></small>
+          </div>
+          <button type="submit" class="btn btn-warning" name="editAuthorBtn">Edit author</button>
+          <button type="submit" class="btn btn-danger" name="deleteAuthorBtn">Delete author</button>
+        </form>
       </div>
 
-      <div id="bookSection" class="container-fluid d-flex justify-content-around align-item-center centered-form d-none">
+      <!-- books managment -->
+    <div id="bookSection" class="container-fluid d-flex justify-content-around align-item-center centered-form ">
+        <!--adding a new book -->
       <form
           action="addBook.php"
           method="POST"
-          class="col-md-3 bg-light text-dark p-5 rounded"
+          class="col-md-5 bg-light text-dark p-5 rounded"
         >
           <h1 class="mb-5 text-center">Add a new book!</h1>
           <small><?= isset($_SESSION['successCreateBook']) ? $_SESSION['successCreateBook'] : ''; 
@@ -196,13 +276,137 @@ $allCategories = $categories->getAllCategories();
           </div>
           <button type="submit" class="btn btn-primary">Add book</button>
         </form>
-      </div>
 
+        <!-- editing and deleting an existing book -->
+      <form
+          action="editBook.php"
+          method="POST"
+          class="bg-light text-dark col-md-5 p-5 rounded"
+        >
+          <h1 class="mb-5 text-center">Edit existing book</h1>
+
+          <small><?= isset($_SESSION['successEditBook']) ? $_SESSION['successEditBook'] : ''; 
+          unset($_SESSION['successEditBook']);?></small>
+
+          <small><?= isset($_SESSION['successDeleteBookNew']) ? $_SESSION['successDeleteBookNew'] : ''; 
+          unset($_SESSION['successDeleteBookNew']);?></small>
+
+           <!--book Select-->
+           <div class="mb-3">
+          <label class="form-label fw-bold" for="editChooseBook">Choose a book to edit</label>
+          <select class="form-select" aria-label="Default select example" name="editChooseBook" id="editChooseBook">
+            <option value="" disabled selected>Select a book</option>
+            <?php            
+             foreach($allBooks as $book) :?>
+            <option value="<?= $book['id']; ?>"><?=$book['id'] . '. ' . $book['title'] ?></option>
+            <?php endforeach; ?>
+            <small><?= isset($_SESSION['errorEditBook']['editChooseBook']) ? $_SESSION['errorEditBook']['editChooseBook'] : '';
+            unset($_SESSION['errorEditBook']['editChooseBook']); ?></small>
+
+            <small><?= isset($_SESSION['errorDeleteBookNew']['editChooseBook']) ? $_SESSION['errorDeleteBookNew']['editChooseBook'] : '';
+            unset($_SESSION['errorDeleteBookNew']['editChooseBook']); ?></small>
+          </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="editTitle" class="form-label fw-bold text-start"
+              >Title</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="editTitle"
+              name="editTitle"
+            />
+            <small><?= isset($_SESSION['errorEditBook']['editTitle']) ? $_SESSION['errorEditBook']['editTitle'] : '';
+            unset($_SESSION['errorEditBook']['editTitle']);
+             ?></small>
+          </div>
+          
+        <!--author Select-->
+          <div class="mb-3">
+          <label class="form-label fw-bold" for="editAuthorForBookSelect">Author</label>
+          <select class="form-select" aria-label="Default select example" name="editAuthorForBookSelect" id="editAuthorForBookSelect">
+            <option value="" disabled selected>Select an author</option>
+            <?php            
+             foreach($allAuthors as $author) :?>
+            <option value="<?= $author['id']; ?>"><?=$author['id'] . '. ' . $author['first_name'] . ' ' . $author['last_name'] ?></option>
+            <?php endforeach; ?>
+            <small><?= isset($_SESSION['errorEditBook']['editAuthorForBookSelect']) ? $_SESSION['errorEditBook']['editAuthorForBookSelect'] : '';
+            unset($_SESSION['errorEditBook']['editAuthorForBookSelect']); ?></small>
+
+            <small><?= isset($_SESSION['errorDeleteBookNew']['editAuthorForBookSelect']) ? $_SESSION['errorDeleteBookNew']['editAuthorForBookSelect'] : '';
+            unset($_SESSION['errorDeleteBookNew']['editAuthorForBookSelect']); ?></small>
+          </select>
+          </div>
+
+          <!---Category select-->
+          <div class="mb-3">
+          <label class="form-label fw-bold" for="editCategoryForBookSelect">Category</label>
+          <select class="form-select" aria-label="Default select example" name="editCategoryForBookSelect" id="editCategoryForBookSelect">
+            <option value="" disabled selected>Select a category</option>
+            <?php            
+             foreach($allCategories as $category) :?>
+            <option value="<?= $category['id']; ?>"><?=$category['id'] . '. ' . $category['title'] ?></option>
+            <?php endforeach; ?>
+            <small><?= isset($_SESSION['errorEditBook']['editCategoryForBookSelect']) ? $_SESSION['errorEditBook']['editCategoryForBookSelect'] : '';
+            unset($_SESSION['errorEditBook']['editCategoryForBookSelect']); ?></small>
+
+            <small><?= isset($_SESSION['errorDeleteBookNew']['editCategoryForBookSelect']) ? $_SESSION['errorDeleteBookNew']['editCategoryForBookSelect'] : '';
+            unset($_SESSION['errorDeleteBookNew']['editCategoryForBookSelect']); ?></small>
+          </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="editReleaseDate" class="form-label fw-bold text-start"
+              >Choose date of release</label
+            >
+            <input
+              type="date"
+              class="form-control"
+              id="editReleaseDate"
+              name="editReleaseDate"
+            />
+            <small><?= isset($_SESSION['errorEditBook']['editReleaseDate']) ? $_SESSION['errorEditBook']['editReleaseDate'] : '';
+            unset($_SESSION['errorEditBook']['editReleaseDate']);
+             ?></small>
+          </div>
+
+          <div class="mb-3">
+            <label for="editNumberOfPages" class="form-label fw-bold text-start"
+            >Number of pages</label
+            >
+            <input
+              type="number"
+              class="form-control"
+              id="editNumberOfPages"
+              name="editNumberOfPages"
+              />
+              <small><?= isset($_SESSION['errorEditBook']['editNumberOfPages']) ? $_SESSION['errorEditBook']['editNumberOfPages'] : '';
+            unset($_SESSION['errorEditBook']['editNumberOfPages']); ?></small>
+          </div>
+
+          <div class="mb-3">
+            <label for="editImageUrl" class="form-label fw-bold text-start"
+              >Image Url for cover</label
+              >
+            <input type="text" class="form-control" name="editImageUrl" id="editImageUrl" />
+            <small><?= isset($_SESSION['errorEditBook']['editImageUrl']) ? $_SESSION['errorEditBook']['editImageUrl'] : '';
+            unset($_SESSION['errorEditBook']['editImageUrl']); ?></small>
+          </div>
+          <button type="submit" class="btn btn-warning" name="editBookBtn">Edit book</button>
+          <button type="submit" class="btn btn-danger" name="deleteBookNewBtn">Delete book</button>
+      </form>
+    </div>
+
+      <!-- categories managment -->
       <div id="categorySection" class="container-fluid d-flex justify-content-around align-items-center centered-form d-none">
+
+      <!-- add new category-->
       <form
           action="addCategory.php"
           method="POST"
-          class="col-md-3 bg-light text-dark p-5 rounded"
+          class="col-md-5 bg-light text-dark p-5 rounded"
         >
           <h1 class="mb-5 text-center">Add a new category!</h1>
           <small><?= isset($_SESSION['successCreateCategory']) ? $_SESSION['successCreateCategory'] : ''; 
@@ -223,6 +427,56 @@ $allCategories = $categories->getAllCategories();
             unset($_SESSION['errorCreateCategory']['categoryName']); ?></small>
           </div>
           <button type="submit" class="btn btn-primary">Add category</button>
+        </form>
+
+         <!-- editing and deleting an existing category -->
+         <form
+          action="editCategory.php"
+          method="POST"
+          class="bg-light text-dark col-md-5 p-5 rounded"
+        >
+          <h1 class="mb-5 text-center">Edit existing category</h1>
+
+          <small><?= isset($_SESSION['successEditCategory']) ? $_SESSION['successEditCategory'] : ''; 
+          unset($_SESSION['successEditCategory']);?></small>
+
+          <small><?= isset($_SESSION['successDeleteCategory']) ? $_SESSION['successDeleteCategory'] : ''; 
+          unset($_SESSION['successDeleteCategory']);?></small>
+          
+
+          <div class="mb-3">
+          <label class="form-label fw-bold" for="editCategorySelect">Category</label>
+          <select class="form-select" aria-label="Default select example" name="editCategorySelect" id="editCategorySelect">
+            <option value="" disabled selected>Select a Category</option>
+            <?php            
+             foreach($allCategories as $category) :?>
+            <option value="<?= $category['id']; ?>"><?=$category['id'] . '. ' . $category['title']?></option>
+            <?php endforeach; ?>
+            <small><?= isset($_SESSION['errorEditCategory']['editCategorySelect']) ? $_SESSION['errorEditCategory']['editCategorySelect'] : '';
+            unset($_SESSION['errorEditCategory']['editCategorySelect']); ?></small>
+
+            <small><?= isset($_SESSION['errorDeleteCategory']['editCategorySelect']) ? $_SESSION['errorDeleteCategory']['editCategorySelect'] : '';
+            unset($_SESSION['errorDeleteCategory']['editCategorySelect']); ?></small>
+          </select>
+          </div>
+
+          <div class="mb-3">
+            <label for="editCategoryName" class="form-label fw-bold text-start"
+              >Category name</label
+            >
+            <input
+              type="text"
+              class="form-control"
+              id="editCategoryName"
+              name="editCategoryName"
+            />
+            <small><?= isset($_SESSION['errorEditCategory']['editCategoryName']) ? $_SESSION['errorEditCategory']['editCategoryName'] : '';
+            unset($_SESSION['errorEditCategory']['editCategoryName']);
+             ?></small>
+          </div>
+          
+          <button type="submit" class="btn btn-warning" name="editCategoryBtn">Edit Category</button>
+          <button type="submit" class="btn btn-danger" name="deleteCategoryBtn">Delete Category</button>
         </form>
       </div>
    
