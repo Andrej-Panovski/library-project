@@ -50,8 +50,17 @@ $allCategories = $categories->getAllCategories();
       </div>
     </nav>
 
+    <div class="container text-center my-5 py-2">
+      <h1><?= 'Welcome' . ' ' . $_SESSION['username'] ?></h1>
+      <p>What would you like to manage today?</p>
+      <button id="manageAuthorsBtn" class="btn btn-primary">Manage authors</button>
+      <button id="manageBooksBtn" class="btn btn-success">Manage books</button>
+      <button id="manageCategoriesBtn" class="btn btn-warning text-light">Manage categories</button>
+      <button id="manageCommentsBtn" class="btn btn-danger">Manage comments</button>
+    </div>
+
     
-      <div class="container-fluid d-flex justify-content-around align-items-center centered-form ">
+      <div id="authorSection" class="container-fluid d-flex justify-content-around align-items-center centered-form d-none ">
         <form
           action="addAuthor.php"
           method="POST"
@@ -78,28 +87,31 @@ $allCategories = $categories->getAllCategories();
           </div>
           <div class="mb-3">
             <label for="lastName" class="form-label fw-bold text-start"
-              >Last name</label
+            >Last name</label
             >
             <input
               type="text"
               class="form-control"
               id="lastName"
               name="lastName"
-            />
-            <small><?= isset($_SESSION['errorCreateAuthor']['lastName']) ? $_SESSION['errorCreateAuthor']['lastName'] : '';
+              />
+              <small><?= isset($_SESSION['errorCreateAuthor']['lastName']) ? $_SESSION['errorCreateAuthor']['lastName'] : '';
             unset($_SESSION['errorCreateAuthor']['lastName']); ?></small>
           </div>
           <div class="mb-3">
             <label for="shortBio" class="form-label fw-bold text-start"
               >Short bio</label
-            >
+              >
             <textarea class="form-control" name="shortBio" id="shortBio"></textarea>
             <small><?= isset($_SESSION['errorCreateAuthor']['shortBio']) ? $_SESSION['errorCreateAuthor']['shortBio'] : '';
             unset($_SESSION['errorCreateAuthor']['shortBio']); ?></small>
           </div>
           <button type="submit" class="btn btn-primary">Add author</button>
         </form>
-        <form
+      </div>
+
+      <div id="bookSection" class="container-fluid d-flex justify-content-around align-item-center centered-form d-none">
+      <form
           action="addBook.php"
           method="POST"
           class="col-md-3 bg-light text-dark p-5 rounded"
@@ -184,7 +196,10 @@ $allCategories = $categories->getAllCategories();
           </div>
           <button type="submit" class="btn btn-primary">Add book</button>
         </form>
-        <form
+      </div>
+
+      <div id="categorySection" class="container-fluid d-flex justify-content-around align-items-center centered-form d-none">
+      <form
           action="addCategory.php"
           method="POST"
           class="col-md-3 bg-light text-dark p-5 rounded"
@@ -226,6 +241,7 @@ $allCategories = $categories->getAllCategories();
             integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
             crossorigin="anonymous"
         ></script>
+        <script src="./js/adminPage.js"></script>
     </body>
 </html>
 
