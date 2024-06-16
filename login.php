@@ -8,6 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     
     $user = new User();
     $userData = $user->getAll();
+
+    $errors = [];
     
     
     foreach($userData as $userInfo){
@@ -21,12 +23,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
             else{
                 header('Location: index.php');
                 exit();
-
             }
         }
         else{
-            header('Location: login.php');
-            //exit();
+            
+            header('Location: loginPage.php');
+            
         }
     }
 }

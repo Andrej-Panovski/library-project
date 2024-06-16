@@ -15,7 +15,7 @@ class Category{
     }
 
     public function getAllCategories(){
-       $query = "SELECT * FROM {$this->table}";
+       $query = "SELECT * FROM {$this->table} WHERE is_deleted IS NULL";
        $stmt = $this->connection->prepare($query);
        $stmt->execute();
 

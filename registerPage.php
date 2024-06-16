@@ -1,3 +1,9 @@
+<?php
+
+require_once './classes/autoload.php';
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -38,11 +44,12 @@
     <div class="d-flex justify-content-center align-items-center centered-form">
       <div class="container col-md-6">
         <form
-          action="login.php"
+          action="register.php"
           method="POST"
           class="bg-light text-dark p-5 rounded"
         >
-          <h1 class="mb-5 text-center">Login!</h1>
+          <h1 class="mb-5 text-center">Register user!</h1>
+          <p><?= isset($_SESSION['successRegister']) ? $_SESSION['successRegister'] : "" ?></p>
           <div class="mb-3">
             <label for="username" class="form-label fw-bold text-start"
               >Username</label
@@ -53,7 +60,10 @@
               id="username"
               name="username"
             />
+            <small><?= !empty($_SESSION['errorRegister']['username']) ? $_SESSION['errorRegister']['username'] : ''; ?></small>
+                  <small><?= !empty($_SESSION['errorRegister']['usernameTaken']) ? $_SESSION['errorRegister']['usernameTaken'] : ''; ?></small>
           </div>
+
           <div class="mb-3">
             <label for="password" class="form-label fw-bold text-start"
               >Password</label
@@ -64,13 +74,9 @@
               id="password"
               name="password"
             />
+            <small><?= !empty($_SESSION['errorRegister']['password']) ? $_SESSION['errorRegister']['password'] : ''; ?></small>
           </div>
-          <button type="submit" class="btn btn-primary">Login</button>
-          <div class="mt-5 mb-3 text-center fst-italic">
-            <p class="mb-1">Don't have an accout already?</p>
-            <p>Regsiter here:</p>
-            <a href="./registerPage.html" class="btn btn-success">Register</a>
-          </div>
+          <button type="submit" class="btn btn-primary">Register</button>
         </form>
       </div>
     </div>
@@ -87,3 +93,8 @@
     ></script>
   </body>
 </html>
+
+<?php
+unset($_SESSION['errorRegister']);
+unset($_SESSION['successRegister']);
+

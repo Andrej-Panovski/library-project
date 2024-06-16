@@ -38,11 +38,11 @@
     <div class="d-flex justify-content-center align-items-center centered-form">
       <div class="container col-md-6">
         <form
-          action="register.php"
+          action="login.php"
           method="POST"
           class="bg-light text-dark p-5 rounded"
         >
-          <h1 class="mb-5 text-center">Register user!</h1>
+          <h1 class="mb-5 text-center">Login!</h1>
           <div class="mb-3">
             <label for="username" class="form-label fw-bold text-start"
               >Username</label
@@ -65,7 +65,12 @@
               name="password"
             />
           </div>
-          <button type="submit" class="btn btn-primary">Register</button>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <div class="mt-5 mb-3 text-center fst-italic">
+            <p class="mb-1">Don't have an accout already?</p>
+            <p>Regsiter here:</p>
+            <a href="./registerPage.php" class="btn btn-success">Register</a>
+          </div>
         </form>
       </div>
     </div>

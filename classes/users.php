@@ -32,4 +32,14 @@ class User{
 
         $stmt->execute();
     }
+
+    public function isUsernameTaken($username){
+    $query = "SELECT 1 FROM {$this->table} WHERE username = :username LIMIT 1";
+    $stmt = $this->connection->prepare($query);
+    $stmt->bindParam(':username', $username);
+    $stmt->execute();
+    $result = $stmt->fetch();
+
+    return $result !== false;
+}
 }
