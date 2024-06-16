@@ -27,7 +27,7 @@ class Category{
         $stmt = $this->connection->prepare($query);
         $stmt->bindParam(':title' , $title); 
 
-        $stmt->execute();
+        return $stmt->execute();
     }
 
     public function getCategoryByName($categoryName){
@@ -46,6 +46,16 @@ class Category{
         $stmt->execute();
 
         return $stmt->fetch();
+    }
+
+    public function getCategoryIdByName($categoryName){
+        $query = "SELECT id FROM {$this->table} WHERE title = :categoryName";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':categoryName', $categoryName);
+        $stmt->execute();
+        $category = $stmt->fetch();
+
+        return $category['id'];
     }
 
     public function updateCategory($categoryId, $title){

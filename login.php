@@ -2,20 +2,31 @@
 
 require_once './classes/autoload.php';
 
-$username = $_POST['username'];
-$password = $_POST['password'];
+if ($_SERVER['REQUEST_METHOD'] === 'POST'){
+    $username = $_POST['username'];
+    $password = $_POST['password'];
+    
+    $user = new User();
+    $userData = $user->getAll();
+    
+    
+    foreach($userData as $userInfo){
+        if($userInfo['username'] === $username && password_verify($password, $userInfo['password'])){
+            session_start();
+            $_SESSION['username'] = $userInfo['username'];
+            if($userInfo['role'] === 'admin'){
+                header('Location: adminPage.php');
+                exit();
+            }
+            else{
+                header('Location: index.php');
+                exit();
 
-$user = new User();
-$userData = $user->getAll();
-
-
-foreach($userData as $info){
-    if($info['username'] === $username && password_verify($password, $info['password'])){
-       session_start();
-       $_SESSION['username'] = $info['username'];
-       header('Location: index.php');
-    }
-    else{
-        echo 'wrong';
+            }
+        }
+        else{
+            header('Location: login.php');
+            //exit();
+        }
     }
 }

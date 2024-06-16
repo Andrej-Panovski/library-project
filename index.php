@@ -5,6 +5,7 @@ require_once './classes/autoload.php';
 ?>
 
 
+
 <!doctype html>
 <html lang="en">
     <head>
@@ -30,7 +31,7 @@ require_once './classes/autoload.php';
             <!-- place navbar here -->
         </header>
         <main>
-            <h1>Hello sir</h1>
+            <h1> <?php echo 'Hello' . ucfirst($_SESSION['username']);?></h1>
         </main>
         <footer>
             <!-- place footer here -->

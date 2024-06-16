@@ -58,6 +58,15 @@ class Book{
         return $stmt->fetch();
     }
 
+    public function getBookByName($title){
+        $query = "SELECT * FROM {$this->table} WHERE title = :title";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':title', $title);
+        $stmt->execute();
+
+        return $stmt->fetch();
+    }
+
     public function deleteBook($bookId){
         $query = "UPDATE {$this->table} SET is_deleted = NOW() WHERE id = :bookId AND is_deleted IS NULL";
         $stmt = $this->connection->prepare($query);
