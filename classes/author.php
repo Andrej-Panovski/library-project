@@ -84,7 +84,7 @@ class Author{
     }
 
     public function getDeletedAuthors(){
-        $query = "SELECT * FROM {$this->table} WHERE is_delete IS NOT NULL";
+        $query = "SELECT * FROM {$this->table} WHERE is_deleted IS NOT NULL";
         $stmt = $this->connection->prepare($query);
         $stmt->execute();
 

@@ -5,12 +5,15 @@ require_once './classes/autoload.php';
 
 $authors =  new Author();
 $allAuthors = $authors->getAllAuthors();
+$allDeletedAuthors = $authors->getDeletedAuthors();
 
 $categories = new Category();
 $allCategories = $categories->getAllCategories();
+$allDeletedCategories = $categories->getDeletedCategories();
 
 $books = new Book();
 $allBooks = $books->getAllBooks();
+$allDeletedBooks = $books->getDeletedBooks();
 
 ?>
 
@@ -49,7 +52,7 @@ $allBooks = $books->getAllBooks();
     <body class="bg-dark text-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#"
+        <a class="navbar-brand" href="index.php"
           ><img src="./images/Brainster.co_.png" alt="LOGO"
         /></a>
       </div>
@@ -66,135 +69,119 @@ $allBooks = $books->getAllBooks();
 
     
       <!-- authors managment -->
-      <div id="authorSection" class="container-fluid d-flex justify-content-evenly align-items-center centered-form  d-none">
-        <!--adding a new author -->
-        <form
-          action="addAuthor.php"
-          method="POST"
-          class="bg-light text-dark col-md-5 p-5 rounded"
-        >
-          <h1 class="mb-5 text-center">Add a new author!</h1>
-          <small><?= isset($_SESSION['successCreateAuthor']) ? $_SESSION['successCreateAuthor'] : ''; 
-          unset($_SESSION['successCreateAuthor']);?></small>
-          <small><?= isset($_SESSION['errorCreateAuthor']['existingAuthor']) ? $_SESSION['errorCreateAuthor']['existingAuthor'] : '';
-          unset($_SESSION['errorCreateAuthor']['existingAuthor']); ?></small>
-          <div class="mb-3">
-            <label for="firstName" class="form-label fw-bold text-start"
-              >First name</label
-            >
-            <input
-              type="text"
-              class="form-control"
-              id="firstName"
-              name="firstName"
-            />
-            <small><?= isset($_SESSION['errorCreateAuthor']['firstName']) ? $_SESSION['errorCreateAuthor']['firstName'] : '';
-            unset($_SESSION['errorCreateAuthor']['firstName']);
-             ?></small>
-          </div>
-          <div class="mb-3">
-            <label for="lastName" class="form-label fw-bold text-start"
-            >Last name</label
-            >
-            <input
-              type="text"
-              class="form-control"
-              id="lastName"
-              name="lastName"
-              />
-              <small><?= isset($_SESSION['errorCreateAuthor']['lastName']) ? $_SESSION['errorCreateAuthor']['lastName'] : '';
-            unset($_SESSION['errorCreateAuthor']['lastName']); ?></small>
-          </div>
-          <div class="mb-3">
-            <label for="shortBio" class="form-label fw-bold text-start"
-              >Short bio</label
-              >
-            <textarea class="form-control" name="shortBio" id="shortBio"></textarea>
-            <small><?= isset($_SESSION['errorCreateAuthor']['shortBio']) ? $_SESSION['errorCreateAuthor']['shortBio'] : '';
-            unset($_SESSION['errorCreateAuthor']['shortBio']); ?></small>
-          </div>
-          <button type="submit" class="btn btn-primary">Add author</button>
-        </form>
+     <div id="authorSection" class="container-fluid centered-form d-none">
+    <!-- adding a new author -->
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-4">
+            <form action="addAuthor.php" method="POST" class="bg-light text-dark p-5 rounded mb-4">
+                <h1 class="mb-5 text-center">Add a new author!</h1>
+                <small><?= isset($_SESSION['successCreateAuthor']) ? $_SESSION['successCreateAuthor'] : ''; 
+                unset($_SESSION['successCreateAuthor']);?></small>
+                <small><?= isset($_SESSION['errorCreateAuthor']['existingAuthor']) ? $_SESSION['errorCreateAuthor']['existingAuthor'] : '';
+                unset($_SESSION['errorCreateAuthor']['existingAuthor']); ?></small>
+                <div class="mb-3">
+                    <label for="firstName" class="form-label fw-bold">First name</label>
+                    <input type="text" class="form-control" id="firstName" name="firstName" />
+                    <small><?= isset($_SESSION['errorCreateAuthor']['firstName']) ? $_SESSION['errorCreateAuthor']['firstName'] : '';
+                    unset($_SESSION['errorCreateAuthor']['firstName']); ?></small>
+                </div>
+                <div class="mb-3">
+                    <label for="lastName" class="form-label fw-bold">Last name</label>
+                    <input type="text" class="form-control" id="lastName" name="lastName" />
+                    <small><?= isset($_SESSION['errorCreateAuthor']['lastName']) ? $_SESSION['errorCreateAuthor']['lastName'] : '';
+                    unset($_SESSION['errorCreateAuthor']['lastName']); ?></small>
+                </div>
+                <div class="mb-3">
+                    <label for="shortBio" class="form-label fw-bold">Short bio</label>
+                    <textarea class="form-control" name="shortBio" id="shortBio"></textarea>
+                    <small><?= isset($_SESSION['errorCreateAuthor']['shortBio']) ? $_SESSION['errorCreateAuthor']['shortBio'] : '';
+                    unset($_SESSION['errorCreateAuthor']['shortBio']); ?></small>
+                </div>
+                <button type="submit" class="btn btn-primary">Add author</button>
+            </form>
+        </div>
 
         <!-- editing and deleting an existing author -->
-        <form
-          action="editAuthor.php"
-          method="POST"
-          class="bg-light text-dark col-md-5 p-5 rounded"
-        >
-          <h1 class="mb-5 text-center">Edit existing author</h1>
+        <div class="col-12 col-md-4">
+            <form action="editAuthor.php" method="POST" class="bg-light text-dark p-5 rounded mb-4">
+                <h1 class="mb-5 text-center">Edit existing author</h1>
+                <small><?= isset($_SESSION['successEditAuthor']) ? $_SESSION['successEditAuthor'] : ''; 
+                unset($_SESSION['successEditAuthor']);?></small>
+                <small><?= isset($_SESSION['successDeleteAuthor']) ? $_SESSION['successDeleteAuthor'] : ''; 
+                unset($_SESSION['successDeleteAuthor']);?></small>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="editAuthorSelect">Author</label>
+                    <select class="form-select" aria-label="Default select example" name="editAuthorSelect" id="editAuthorSelect">
+                        <option value="" disabled selected>Select an author</option>
+                        <?php foreach($allAuthors as $author) : ?>
+                            <option value="<?= $author['id']; ?>"><?= $author['id'] . '. ' . $author['first_name'] . ' ' . $author['last_name'] ?></option>
+                        <?php endforeach; ?>
+                        <small><?= isset($_SESSION['errorEditAuthor']['editAuthorSelect']) ? $_SESSION['errorEditAuthor']['editAuthorSelect'] : '';
+                        unset($_SESSION['errorEditAuthor']['editAuthorSelect']); ?></small>
+                        <small><?= isset($_SESSION['errorDeleteAuthor']['editAuthorSelect']) ? $_SESSION['errorDeleteAuthor']['editAuthorSelect'] : '';
+                        unset($_SESSION['errorDeleteAuthor']['editAuthorSelect']); ?></small>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label for="editFirstName" class="form-label fw-bold">First name</label>
+                    <input type="text" class="form-control" id="editFirstName" name="editFirstName" />
+                    <small><?= isset($_SESSION['errorEditAuthor']['editFirstName']) ? $_SESSION['errorEditAuthor']['editFirstName'] : '';
+                    unset($_SESSION['errorEditAuthor']['editFirstName']); ?></small>
+                </div>
+                <div class="mb-3">
+                    <label for="editLastName" class="form-label fw-bold">Last name</label>
+                    <input type="text" class="form-control" id="editLastName" name="editLastName" />
+                    <small><?= isset($_SESSION['errorEditAuthor']['editLastName']) ? $_SESSION['errorEditAuthor']['editLastName'] : '';
+                    unset($_SESSION['errorEditAuthor']['editLastName']); ?></small>
+                </div>
+                <div class="mb-3">
+                    <label for="editShortBio" class="form-label fw-bold">Short bio</label>
+                    <textarea class="form-control" name="editShortBio" id="editShortBio"></textarea>
+                    <small><?= isset($_SESSION['errorEditAuthor']['editShortBio']) ? $_SESSION['errorEditAuthor']['editShortBio'] : '';
+                    unset($_SESSION['errorEditAuthor']['editShortBio']); ?></small>
+                </div>
+                <button type="submit" class="btn btn-warning" name="editAuthorBtn">Edit author</button>
+                <button type="submit" class="btn btn-danger" name="deleteAuthorBtn">Delete author</button>
+            </form>
+        </div>
 
-          <small><?= isset($_SESSION['successEditAuthor']) ? $_SESSION['successEditAuthor'] : ''; 
-          unset($_SESSION['successEditAuthor']);?></small>
+        <!-- restore deleted authors -->
+        <div class="col-12 col-md-4">
+            <form action="restoreAuthor.php" method="POST" class="bg-light text-dark p-5 rounded mb-4">
+                <h1 class="mb-5 text-center">Restore deleted author</h1>
+                <small><?= isset($_SESSION['successRestoreAuthor']) ? $_SESSION['successRestoreAuthor'] : ''; 
+                unset($_SESSION['successRestoreAuthor']);?></small>
+                <small><?= isset($_SESSION['errorRestoreAuthor']) ? $_SESSION['errorRestoreAuthor'] : ''; 
+                unset($_SESSION['errorRestoreAuthor']);?></small>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="restoreAuthorSelect">Author</label>
+                    <select class="form-select" aria-label="Default select example" name="restoreAuthorSelect" id="restoreAuthorSelect">
+                        <option value="" disabled selected>Select an author</option>
+                        <?php foreach($allDeletedAuthors as $author) : ?>
+                            <option value="<?= $author['id']; ?>"><?= $author['id'] . '. ' . $author['first_name'] . ' ' . $author['last_name'] ?></option>
+                        <?php endforeach; ?>
+                        <small><?= isset($_SESSION['errorRestoreAuthor']['restoreAuthorSelect']) ? $_SESSION['errorRestoreAuthor']['restoreAuthorSelect'] : '';
+                        unset($_SESSION['errorRestoreAuthor']['restoreAuthorSelect']); ?></small>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-danger" name="restoreAuthorBtn">Restore author</button>
+            </form>
+        </div>
+    </div>
+</div>
 
-          <small><?= isset($_SESSION['successDeleteAuthor']) ? $_SESSION['successDeleteAuthor'] : ''; 
-          unset($_SESSION['successDeleteAuthor']);?></small>
-          
 
-          <div class="mb-3">
-          <label class="form-label fw-bold" for="editAuthorSelect">Author</label>
-          <select class="form-select" aria-label="Default select example" name="editAuthorSelect" id="editAuthorSelect">
-            <option value="" disabled selected>Select an author</option>
-            <?php            
-             foreach($allAuthors as $author) :?>
-            <option value="<?= $author['id']; ?>"><?=$author['id'] . '. ' . $author['first_name'] . ' ' . $author['last_name'] ?></option>
-            <?php endforeach; ?>
-            <small><?= isset($_SESSION['errorEditAuthor']['editAuthorSelect']) ? $_SESSION['errorEditAuthor']['editAuthorSelect'] : '';
-            unset($_SESSION['errorEditAuthor']['editAuthorSelect']); ?></small>
 
-            <small><?= isset($_SESSION['errorDeleteAuthor']['editAuthorSelect']) ? $_SESSION['errorDeleteAuthor']['editAuthorSelect'] : '';
-            unset($_SESSION['errorDeleteAuthor']['editAuthorSelect']); ?></small>
-          </select>
-          </div>
-
-          <div class="mb-3">
-            <label for="editFirstName" class="form-label fw-bold text-start"
-              >First name</label
-            >
-            <input
-              type="text"
-              class="form-control"
-              id="editFirstName"
-              name="editFirstName"
-            />
-            <small><?= isset($_SESSION['errorEditAuthor']['editFirstName']) ? $_SESSION['errorEditAuthor']['editFirstName'] : '';
-            unset($_SESSION['errorEditAuthor']['editFirstName']);
-             ?></small>
-          </div>
-          <div class="mb-3">
-            <label for="editLastName" class="form-label fw-bold text-start"
-            >Last name</label
-            >
-            <input
-              type="text"
-              class="form-control"
-              id="editLastName"
-              name="editLastName"
-              />
-              <small><?= isset($_SESSION['errorEditAuthor']['editLastName']) ? $_SESSION['errorEditAuthor']['editLastName'] : '';
-            unset($_SESSION['errorEditAuthor']['editLastName']); ?></small>
-          </div>
-
-          <div class="mb-3">
-            <label for="editShortBio" class="form-label fw-bold text-start"
-              >Short bio</label
-              >
-            <textarea class="form-control" name="editShortBio" id="editShortBio"></textarea>
-            <small><?= isset($_SESSION['errorEditAuthor']['editShortBio']) ? $_SESSION['errorEditAuthor']['editShortBio'] : '';
-            unset($_SESSION['errorEditAuthor']['editShortBio']); ?></small>
-          </div>
-          <button type="submit" class="btn btn-warning" name="editAuthorBtn">Edit author</button>
-          <button type="submit" class="btn btn-danger" name="deleteAuthorBtn">Delete author</button>
-        </form>
-      </div>
 
       <!-- books managment -->
-    <div id="bookSection" class="container-fluid d-flex justify-content-around align-item-center centered-form ">
-        <!--adding a new book -->
+    <div id="bookSection" class="container-fluid centered-form d-none">
+      <div class="row justify-content-center">
+          <!--adding a new book -->
+      <div class="col-12 col-md-4">
       <form
           action="addBook.php"
           method="POST"
-          class="col-md-5 bg-light text-dark p-5 rounded"
+          class=" bg-light text-dark p-5 rounded"
         >
           <h1 class="mb-5 text-center">Add a new book!</h1>
           <small><?= isset($_SESSION['successCreateBook']) ? $_SESSION['successCreateBook'] : ''; 
@@ -276,12 +263,14 @@ $allBooks = $books->getAllBooks();
           </div>
           <button type="submit" class="btn btn-primary">Add book</button>
         </form>
+      </div>
 
         <!-- editing and deleting an existing book -->
+      <div class="col-12 col-md-4">
       <form
           action="editBook.php"
           method="POST"
-          class="bg-light text-dark col-md-5 p-5 rounded"
+          class="bg-light text-dark  p-5 rounded"
         >
           <h1 class="mb-5 text-center">Edit existing book</h1>
 
@@ -397,16 +386,43 @@ $allBooks = $books->getAllBooks();
           <button type="submit" class="btn btn-warning" name="editBookBtn">Edit book</button>
           <button type="submit" class="btn btn-danger" name="deleteBookNewBtn">Delete book</button>
       </form>
+      </div>
+
+      <!-- restore deleted books -->
+      <div class="col-12 col-md-4">
+            <form action="restoreBook.php" method="POST" class="bg-light text-dark p-5 rounded mb-4">
+                <h1 class="mb-5 text-center">Restore deleted Book</h1>
+                <small><?= isset($_SESSION['successRestoreBook']) ? $_SESSION['successRestoreBook'] : ''; 
+                unset($_SESSION['successRestoreBook']);?></small>
+                <small><?= isset($_SESSION['errorRestoreBook']) ? $_SESSION['errorRestoreBook'] : ''; 
+                unset($_SESSION['errorRestoreBook']);?></small>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="restoreBookSelect">Book</label>
+                    <select class="form-select" aria-label="Default select example" name="restoreBookSelect" id="restoreBookSelect">
+                        <option value="" disabled selected>Select an Book</option>
+                        <?php foreach($allDeletedBooks as $book) : ?>
+                            <option value="<?= $book['id']; ?>"><?= $book['id'] . '. ' . $book['title']  ?></option>
+                        <?php endforeach; ?>
+                        <small><?= isset($_SESSION['errorRestoreBook']['restoreBookSelect']) ? $_SESSION['errorRestoreBook']['restoreBookSelect'] : '';
+                        unset($_SESSION['errorRestoreBook']['restoreBookSelect']); ?></small>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-danger" name="restoreBookBtn">Restore Book</button>
+            </form>
+        </div>
+      </div>
     </div>
 
       <!-- categories managment -->
-      <div id="categorySection" class="container-fluid d-flex justify-content-around align-items-center centered-form d-none">
+      <div id="categorySection" class="container-fluid centered-form d-none">
 
-      <!-- add new category-->
+     <div class="row justify-content-center">
+       <!-- add new category-->
+       <div class="col-12 col-md-4">
       <form
           action="addCategory.php"
           method="POST"
-          class="col-md-5 bg-light text-dark p-5 rounded"
+          class="bg-light text-dark p-5 rounded"
         >
           <h1 class="mb-5 text-center">Add a new category!</h1>
           <small><?= isset($_SESSION['successCreateCategory']) ? $_SESSION['successCreateCategory'] : ''; 
@@ -428,12 +444,14 @@ $allBooks = $books->getAllBooks();
           </div>
           <button type="submit" class="btn btn-primary">Add category</button>
         </form>
+      </div>
 
          <!-- editing and deleting an existing category -->
+         <div class="col-12 col-md-4">
          <form
           action="editCategory.php"
           method="POST"
-          class="bg-light text-dark col-md-5 p-5 rounded"
+          class="bg-light text-dark p-5 rounded"
         >
           <h1 class="mb-5 text-center">Edit existing category</h1>
 
@@ -478,6 +496,31 @@ $allBooks = $books->getAllBooks();
           <button type="submit" class="btn btn-warning" name="editCategoryBtn">Edit Category</button>
           <button type="submit" class="btn btn-danger" name="deleteCategoryBtn">Delete Category</button>
         </form>
+         </div>
+
+        <!-- restore deleted categories -->
+      <div class="col-12 col-md-4">
+            <form action="restoreCategory.php" method="POST" class="bg-light text-dark p-5 rounded mb-4">
+                <h1 class="mb-5 text-center">Restore deleted Category</h1>
+                <small><?= isset($_SESSION['successRestoreCategory']) ? $_SESSION['successRestoreCategory'] : ''; 
+                unset($_SESSION['successRestoreCategory']);?></small>
+                <small><?= isset($_SESSION['errorRestoreCategory']) ? $_SESSION['errorRestoreCategory'] : ''; 
+                unset($_SESSION['errorRestoreCategory']);?></small>
+                <div class="mb-3">
+                    <label class="form-label fw-bold" for="restoreCategorySelect">Category</label>
+                    <select class="form-select" aria-label="Default select example" name="restoreCategorySelect" id="restoreCategorySelect">
+                        <option value="" disabled selected>Select an Category</option>
+                        <?php foreach($allDeletedCategories as $category) : ?>
+                            <option value="<?= $category['id']; ?>"><?= $category['id'] . '. ' . $category['title']  ?></option>
+                        <?php endforeach; ?>
+                        <small><?= isset($_SESSION['errorRestoreCategory']['restoreCategorySelect']) ? $_SESSION['errorRestoreCategory']['restoreCategorySelect'] : '';
+                        unset($_SESSION['errorRestoreCategory']['restoreCategorySelect']); ?></small>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-danger" name="restoreCategoryBtn">Restore Category</button>
+            </form>
+        </div>
+     </div>
       </div>
    
 
