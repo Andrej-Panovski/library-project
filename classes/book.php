@@ -93,6 +93,21 @@ class Book{
         return $stmt->fetch();
     }
 
+    public function getBookInfoById($bookId){
+        $query = "SELECT b.id, b.title, b.release_date, b.num_of_pages, b.image,
+                  a.first_name, a.last_name, a.short_bio,
+                  c.title AS categoryName
+                  FROM {$this->table} b
+                  INNER JOIN authors a ON b.author_id = a.id
+                  INNER JOIN categories c ON b.category_id = c.id
+                  WHERE b.id = :bookId";
+        $stmt =  $this->connection->prepare($query);
+        $stmt->bindParam('bookId', $bookId, PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetch();
+    }
+
     public function getBookByName($title){
         $query = "SELECT * FROM {$this->table} WHERE title = :title";
         $stmt = $this->connection->prepare($query);
@@ -107,6 +122,22 @@ class Book{
         $stmt = $this->connection->prepare($query);
         $stmt->bindParam(':bookId', $bookId);
         
+        return $stmt->execute();
+    }
+
+    public function getDeletedBooks(){
+        $query = "SELECT * FROM {$this->table} WHERE is_delete IS NOT NULL";
+        $stmt = $this->connection->prepare($query);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+    public function restoreBook($bookId){
+        $query = "UPDATE {$this->table} SET is_deleted = NULL WHERE id = :bookId";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':bookId', $bookId);
+
         return $stmt->execute();
     }
 }

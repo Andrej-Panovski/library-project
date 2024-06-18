@@ -36,7 +36,7 @@ require_once './classes/autoload.php';
   <body class="bg-dark text-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#"
+        <a class="navbar-brand" href="index.php"
           ><img src="./images/Brainster.co_.png" alt="LOGO"
         /></a>
       </div>
@@ -76,7 +76,10 @@ require_once './classes/autoload.php';
             />
             <small><?= !empty($_SESSION['errorRegister']['password']) ? $_SESSION['errorRegister']['password'] : ''; ?></small>
           </div>
-          <button type="submit" class="btn btn-primary">Register</button>
+          <button name="register" type="submit" class="btn btn-primary">Register</button>
+        <?php 
+          echo isset($_SESSION['successRegister']) ? 
+          '<button name="login" type="submit" class="btn btn-success">Log In</button'  : "" ?>
         </form>
       </div>
     </div>

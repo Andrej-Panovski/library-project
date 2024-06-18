@@ -10,6 +10,11 @@ $categoryFilter = isset($_GET['categories']) ? explode(',', $_GET['categories'])
 $allBooks = $book->getAllBooks($categoryFilter);
 $allCategories = $category->getAllCategories();
 
+$logged = false; 
+
+if(isset($_SESSION['username'])){
+  $logged = true;
+}
 ?>
 
 
@@ -45,22 +50,41 @@ $allCategories = $category->getAllCategories();
 
     <body class="bg-dark text-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
-      <div class="container-fluid">
-        <a class="navbar-brand" href="#"
-          ><img src="./images/Brainster.co_.png" alt="LOGO"
-        /></a>
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.php">
+            <img src="./images/Brainster.co_.png" alt="LOGO" />
+        </a>
+        <div class="ms-auto">
+            <?php if (!$logged) { ?>
+                <a class="btn btn-primary me-2" href="loginPage.php">Login</a>
+                <a class="btn btn-success me-2" href="registerPage.php">Register</a>
+            <?php } else { ?>
+                <a class="btn btn-danger me-2" href="logOut.php">Log-Out</a>
+            <?php } ?>
+        </div>
     </div>
-    <a class="btn btn-primary" href="loginPage.php">Login</a>
-    <a class="btn btn-success" href="registerPage.php">Register</a>
-    </nav>
+</nav>
 
-    <div class="container categories">
+    <h1 class="text-center my-5">Welcome, <br> <?php echo isset($_SESSION['username']) ? $_SESSION['username'] . '!' : 'Log in for the full experience!' ?></h1>
+
+    <div class="container categories my-5">
+    <div class="row">
+        <p>Select a category:</p>
         <?php
         foreach($allCategories as $category){
-            echo '<label><input type="checkbox" name="categories[]" value="' . $category['title'] . '" onchange="updateBooks()">' . $category['title'] . '</label>';
+            echo '<div class="col-1 mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="categories[]" value="' . $category['title'] . '" id="category_' . $category['id'] . '" onchange="updateBooks()">
+                        <label class="form-check-label" for="category_' . $category['id'] . '">
+                            ' . $category['title'] . '
+                        </label>
+                    </div>
+                  </div>';
         }
         ?> 
     </div>
+</div>
+
 
     <div class="container my-5">
         <div class="row">

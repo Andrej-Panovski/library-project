@@ -42,4 +42,13 @@ class User{
 
     return $result !== false;
 }
+    public function getUserId($username){
+        $query = "SELECT id FROM {$this->table} WHERE username = :username";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':username', $username);
+        $stmt->execute();
+
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $result ? $result['id'] : null;
+    }
 }

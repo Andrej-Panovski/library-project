@@ -78,6 +78,7 @@ class Category{
     public function getDeletedCategories(){
         $query = "SELECT * FROM {$this->table} WHERE is_deleted IS NOT NULL";
         $stmt = $this->connection->prepare($query);
+        $stmt->execute();
 
         return $stmt->fetchAll();
     }
