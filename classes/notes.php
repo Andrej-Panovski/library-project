@@ -49,4 +49,17 @@ class Note{
         
         return $stmt->execute();
     }
+
+    public function getNotesByUserAndBook($username, $bookId){
+        $query = "SELECT {$this->table}.*, users.username
+                  FROM {$this->table}
+                  JOIN users ON {$this->table}.user_id = users.id
+                  WHERE users.username = :username AND {$this->table}.book_id = :bookId";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':username', $username);
+        $stmt->bindParam(':bookId', $bookId);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
 }

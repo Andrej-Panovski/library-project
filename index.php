@@ -2,6 +2,19 @@
 
 require_once './classes/autoload.php';
 
+$category = new Category();
+$book = new Book();
+
+$categoryFilter = isset($_GET['categories']) ? explode(',', $_GET['categories']) : null;
+
+$allBooks = $book->getAllBooks($categoryFilter);
+$allCategories = $category->getAllCategories();
+
+$logged = false; 
+
+if(isset($_SESSION['username'])){
+  $logged = true;
+}
 ?>
 
 
@@ -9,7 +22,8 @@ require_once './classes/autoload.php';
 <!doctype html>
 <html lang="en">
     <head>
-        <title>Title</title>
+        <title>Brainster Library</title>
+        <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon" />
         <!-- Required meta tags -->
         <meta charset="utf-8" />
         <meta
@@ -24,18 +38,78 @@ require_once './classes/autoload.php';
             integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN"
             crossorigin="anonymous"
         />
+        <style>
+      .centered-form {
+        height: 80vh;
+      }
+      img {
+        width: 15%;
+      }
+    </style>
     </head>
 
-    <body>
-        <header>
-            <!-- place navbar here -->
-        </header>
-        <main>
-            <h1> <?php echo 'Hello' . ucfirst($_SESSION['username']);?></h1>
-        </main>
-        <footer>
-            <!-- place footer here -->
-        </footer>
+    <body class="bg-dark text-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="index.php">
+            <img src="./images/Brainster.co_.png" alt="LOGO" />
+        </a>
+        <div class="ms-auto">
+            <?php if (!$logged) { ?>
+                <a class="btn btn-primary me-2" href="loginPage.php">Login</a>
+                <a class="btn btn-success me-2" href="registerPage.php">Register</a>
+            <?php } else { ?>
+                <a class="btn btn-danger me-2" href="logOut.php">Log-Out</a>
+            <?php } ?>
+        </div>
+    </div>
+</nav>
+
+    <h1 class="text-center my-5">Welcome, <br> <?php echo isset($_SESSION['username']) ? $_SESSION['username'] . '!' : 'Log in for the full experience!' ?></h1>
+
+    <div class="container categories my-5">
+    <div class="row">
+        <p>Select a category:</p>
+        <?php
+        foreach($allCategories as $category){
+            echo '<div class="col-1 mb-3">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" name="categories[]" value="' . $category['title'] . '" id="category_' . $category['id'] . '" onchange="updateBooks()">
+                        <label class="form-check-label" for="category_' . $category['id'] . '">
+                            ' . $category['title'] . '
+                        </label>
+                    </div>
+                  </div>';
+        }
+        ?> 
+    </div>
+</div>
+
+
+    <div class="container my-5">
+        <div class="row">
+            <?php
+            foreach ($allBooks as $book) {
+                echo '
+                <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+                    <a class="card" href="bookPage.php?id=' . $book['id'] . '" class="card-link" data-categories="' . $book['categoryName'] . '">
+                        <div class="card" id="book-' . $book['id'] . '">
+                            <img src="' . $book['image'] . '" class="card-img-top" alt="Cover">
+                            <div class="card-body">
+                                <h5 class="card-title">' . $book['title'] . '</h5>
+                                <p class="card-text">Category: ' . $book['categoryName'] . '</p>
+                            </div>
+                        </div>
+                    </a>
+                </div>';
+            }
+            ?>
+        </div>
+    </div>
+
+
+        
+
         <!-- Bootstrap JavaScript Libraries -->
         <script
             src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"

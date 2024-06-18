@@ -1,3 +1,9 @@
+<?php
+
+require_once './classes/autoload.php';
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -30,7 +36,7 @@
   <body class="bg-dark text-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#"
+        <a class="navbar-brand" href="index.php"
           ><img src="./images/Brainster.co_.png" alt="LOGO"
         /></a>
       </div>
@@ -43,6 +49,7 @@
           class="bg-light text-dark p-5 rounded"
         >
           <h1 class="mb-5 text-center">Register user!</h1>
+          <p><?= isset($_SESSION['successRegister']) ? $_SESSION['successRegister'] : "" ?></p>
           <div class="mb-3">
             <label for="username" class="form-label fw-bold text-start"
               >Username</label
@@ -53,7 +60,10 @@
               id="username"
               name="username"
             />
+            <small><?= !empty($_SESSION['errorRegister']['username']) ? $_SESSION['errorRegister']['username'] : ''; ?></small>
+                  <small><?= !empty($_SESSION['errorRegister']['usernameTaken']) ? $_SESSION['errorRegister']['usernameTaken'] : ''; ?></small>
           </div>
+
           <div class="mb-3">
             <label for="password" class="form-label fw-bold text-start"
               >Password</label
@@ -64,8 +74,12 @@
               id="password"
               name="password"
             />
+            <small><?= !empty($_SESSION['errorRegister']['password']) ? $_SESSION['errorRegister']['password'] : ''; ?></small>
           </div>
-          <button type="submit" class="btn btn-primary">Register</button>
+          <button name="register" type="submit" class="btn btn-primary">Register</button>
+        <?php 
+          echo isset($_SESSION['successRegister']) ? 
+          '<button name="login" type="submit" class="btn btn-success">Log In</button'  : "" ?>
         </form>
       </div>
     </div>
@@ -82,3 +96,8 @@
     ></script>
   </body>
 </html>
+
+<?php
+unset($_SESSION['errorRegister']);
+unset($_SESSION['successRegister']);
+

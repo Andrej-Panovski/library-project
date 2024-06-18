@@ -18,9 +18,9 @@
       crossorigin="anonymous"
     />
     <style>
-      .centered-form {
+      /* .centered-form {
         height: 80vh;
-      }
+      } */
       img {
         width: 15%;
       }
@@ -30,12 +30,12 @@
   <body class="bg-dark text-light">
     <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
       <div class="container-fluid">
-        <a class="navbar-brand" href="#"
+        <a class="navbar-brand" href="index.php"
           ><img src="./images/Brainster.co_.png" alt="LOGO"
         /></a>
       </div>
     </nav>
-    <div class="d-flex justify-content-center align-items-center centered-form">
+    <div class="d-flex justify-content-center align-items-center centered-form my-5">
       <div class="container col-md-6">
         <form
           action="login.php"
@@ -69,7 +69,7 @@
           <div class="mt-5 mb-3 text-center fst-italic">
             <p class="mb-1">Don't have an accout already?</p>
             <p>Regsiter here:</p>
-            <a href="./registerPage.html" class="btn btn-success">Register</a>
+            <a href="./registerPage.php" class="btn btn-success">Register</a>
           </div>
         </form>
       </div>
