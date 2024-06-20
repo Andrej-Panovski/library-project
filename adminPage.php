@@ -15,6 +15,11 @@ $books = new Book();
 $allBooks = $books->getAllBooks();
 $allDeletedBooks = $books->getDeletedBooks();
 
+$comments = new Comment();
+$allPendingComments = $comments->getAllPendingComments();
+$allApprovedComments = $comments->getAllApprovedComments();
+$allDeniedComments = $comments->getAllDeniedComments();
+
 ?>
 
 
@@ -522,21 +527,76 @@ $allDeletedBooks = $books->getDeletedBooks();
         </div>
      </div>
       </div>
+
+
+        <!-- comments managment -->
+    <div id="commentSection" class="container-fluid centered-form d-none">
+        <div class="row justify-content-center">
+          <!---Pending comments--->
+            <div class="col-12 col-md-4">
+                <h1>Manage Pending Comments</h1>
+                <?php foreach ($allPendingComments as $comment) : ?>
+                    <div class="comment bg-light text-dark p-3 my-3 mx-2 rounded row">
+                        <h3><?= $comment['username']; ?> for book <?= $comment['book_title']?> said:</h3>
+                        <p><i>"<?= $comment['comment_text']; ?>"</i></p>
+                        <small><?= $comment['created_at']; ?></small>
+                        <form action="managePendingComment.php" method="POST" class="mt-3">
+                            <input type="hidden" name="commentId" value="<?= $comment['id']; ?>" />
+                            <button type="submit" name="approveComment" class="btn btn-success">Approve</button>
+                            <button type="submit" name="denyComment" class="btn btn-danger">Deny</button>
+                        </form>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+            <!----Approved comments---->
+            <div class="col-12 col-md-4">
+                <h1>Manage Approved Comments</h1>
+                <?php foreach ($allApprovedComments as $comment) : ?>
+                    <div class="comment bg-light text-dark p-3 my-3 mx-2 rounded row">
+                        <h3><?= $comment['username']; ?> for book <?= $comment['book_title']?> said:</h3>
+                        <p><i>"<?= $comment['comment_text']; ?>"</i></p>
+                        <small><?= $comment['created_at']; ?></small>
+                        <form action="manageApprovedComment.php" method="POST" class="mt-3">
+                            <input type="hidden" name="approvedCommentId" value="<?= $comment['id']; ?>" />
+                            <button type="submit" name="denyApprovedComment" class="btn btn-danger">Deny</button>
+                        </form>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+              <!----Denied comments---->
+              <div class="col-12 col-md-4">
+                <h1>Manage Denied Comments</h1>
+                <?php foreach ($allDeniedComments as $comment) : ?>
+                    <div class="comment bg-light text-dark p-3 my-3 mx-2 rounded row">
+                        <h3><?= $comment['username']; ?> for book <?= $comment['book_title']?> said:</h3>
+                        <p><i>"<?= $comment['comment_text']; ?>"</i></p>
+                        <small><?= $comment['created_at']; ?></small>
+                        <form action="manageDeniedComment.php" method="POST" class="mt-3">
+                            <input type="hidden" name="denyCommentId" value="<?= $comment['id']; ?>" />
+                            <button type="submit" name="restoreDeniedComment" class="btn btn-success">Restore</button>
+                        </form>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
    
 
  
 
-        
-        <script
-            src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+         
+         <script
+         src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
             integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
             crossorigin="anonymous"
         ></script>
-
+        
         <script
-            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-            crossorigin="anonymous"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+        crossorigin="anonymous"
         ></script>
         <script src="./js/adminPage.js"></script>
     </body>

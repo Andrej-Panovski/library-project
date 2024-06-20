@@ -16,6 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
         if($userInfo['username'] === $username && password_verify($password, $userInfo['password'])){
             session_start();
             $_SESSION['username'] = $userInfo['username'];
+            $_SESSION['userId'] = $userInfo['id'];
             if($userInfo['role'] === 'admin'){
                 header('Location: adminPage.php');
                 exit();
