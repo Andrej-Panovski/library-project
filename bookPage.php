@@ -15,8 +15,10 @@ $comment = new Comment();
 if(isset($_SESSION['username'])){
     $loggedIn = true;
     $username = $_SESSION['username'];
+    //$userId = $_SESSION['userId'];
     $userId = $user->getUserId($username);
     $userNotes = $note->getNotesByUserAndBook($username, $bookId);
+    $usersComment = $comment->getCommentInfoByUserId($userId, $bookId);
 }else{
     $loggedIn = false;
 }
@@ -74,12 +76,81 @@ $selectedBook = $book->getBookInfoById($bookId);
                             <p>Category: <?php echo $selectedBook['categoryName']?></p>
                             <p>Released on: <?php echo $selectedBook['release_date']?></p>
                             <p>Number of pages: <?php echo $selectedBook['num_of_pages']?></p>
+                            <div class="add-comment">
+                      <?php
+                      if ($loggedIn) { ?>
+                        <div id="commentContainer">
+                                <h3>Add a comment</h3>
+                                <form id="commentAddForm">
+                                  <textarea id="commentText" class="form-control"></textarea> 
+                                  <button class="btn btn-primary" type="submit">Submit</button>
+                                </form>
+                                <p id="commentStatus"></p>
+                              </div>
+                     <?php }
+                      ?>
+                    </div>
                         </div>
                     </div>
                 </div>
         </div>
-    </div>
+        <!---comments--->
+        <h1>Comments</h1>
+        <?php if((isset($_SESSION['username'])) && ($usersComment['username'] == $username)) { ?>
+                   <div class="comment bg-secondary text-dark p-3 my-3 mx-2 rounded row">
+                        <h3> <?= $username  ?> for book <?= $selectedBook['title'] ?> said:</h3>
+                        <p><i><?= $usersComment['comment_text'] ?></i></p>
+                        <small><?=  $usersComment['created_at'] ?></small>
+                        <small><?=  $usersComment['approved'] ? 'Approved' : 'Denied' ?> </small>
+                        <form action="deleteComment.php" method="POST" class="mt-3">
+                            <input type="hidden" name="commentId" value="<?= $usersComment['id'] ?>" />
+                          <button type="submit" name="deleteComment" class="btn btn-danger">Delete</button>
+                        </form>
+                    </div>
+       <?php } else{
+          echo 'You have no comment';
+        }?>
+                
+                <?php foreach ($bookComments as $comment) : ?>
+                  <?php if ((isset($_SESSION['username'])) && ($comment['username'] === $username)) continue; ?>
+                    <div class="comment bg-light text-dark p-3 my-3 mx-2 rounded row">
+                        <h3><?= $comment['username']; ?> for book <?= $selectedBook['title']?> said:</h3>
+                        <p><i>"<?= $comment['comment_text']; ?>"</i></p>
+                        <small><?= $comment['created_at']; ?></small>
+                        <form action="managePendingComment.php" method="POST" class="mt-3">
+                            <input type="hidden" name="commentId" value="<?= $comment['id']; ?>" />
+                         <?php if (isset($_SESSION['username'])){ 
+                          echo $username === $comment['username'] ? '<button type="submit" name="denyComment" class="btn btn-danger">Deny</button>' : ''; }?>
+                        </form>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+    
+         <!---notes--->
+        <!--code here...--->
 
+
+
+        <!-- <div class="add-note">
+       
+              <div id="noteContainer">
+                      <h3>Add a note</h3>
+                      <form id="noteAddForm">
+                        <textarea id="noteText" class="form-control"></textarea> 
+                        <button class="btn btn-success" type="submit">Submit</button>
+                      </form>
+                      <p id="noteStatus"></p>
+   ?>
+        </div>
+    </div> -->
+
+
+
+
+    <script>
+      const bookId = <?php echo json_encode($bookId)?>
+    </script>
+    <script src="./js/commentAdd.js"></script>
         
         <!-- Bootstrap JavaScript Libraries -->
         <script

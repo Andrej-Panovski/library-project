@@ -75,8 +75,35 @@ class Comment{
         return $stmt->fetchAll();
     }
 
+    public function getCommentByUserAndBookId($userId, $bookId){
+        $query = "SELECT * FROM {$this->table} WHERE user_id = :userId AND book_id = :bookId";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':userId', $userId);
+        $stmt->bindParam(':bookId', $bookId);
+        $stmt->execute();
+
+        return $stmt->fetchAll();
+    }
+
+    public function getCommentInfoByUserId($userId, $bookId){
+        $query = "SELECT c.id, c.user_id, c.book_id, c.comment_text, c.approved, c.created_at, c.denied,
+                  u.username, u.id,
+                  b.title, b.id 
+                  FROM {$this->table} c
+                  INNER JOIN users u ON c.user_id = u.id
+                  INNER JOIN books b ON c.book_id = b.id
+                  WHERE u.id = :userId AND b.id = :bookId";
+        $stmt =  $this->connection->prepare($query);
+        $stmt->bindParam('userId', $userId, PDO::PARAM_INT);
+        $stmt->bindParam('bookId', $bookId, PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $stmt->fetch();
+    }
+
     public function approveComment($commentId){
-        $query = "UPDATE {$this->table} SET approved = 1 WHERE id = :commentId";
+        $query = "UPDATE {$this->table} SET approved = 1 , denied = 0 WHERE id = :commentId";
         $stmt = $this->connection->prepare($query);
         $stmt->bindParam(':commentId', $commentId);
         
@@ -84,10 +111,18 @@ class Comment{
     }
 
     public function denyComment($commentId){
-        $query = "UPDATE {$this->table} SET denied = 1 WHERE id = :commentId";
+        $query = "UPDATE {$this->table} SET denied = 1 , approved = 0 WHERE id = :commentId";
         $stmt = $this->connection->prepare($query);
         $stmt->bindParam(':commentId', $commentId);
         
+        return $stmt->execute();
+    }
+
+    public function deleteComment($commentId){
+        $query = "DELETE FROM {$this->table} WHERE id = :commentId";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':commentId', $commentId);
+    
         return $stmt->execute();
     }
 }
