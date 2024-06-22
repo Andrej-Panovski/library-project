@@ -9,9 +9,13 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $author = new Author();
 
     $authorId = $_POST['editAuthorSelect'];
-    $firstName = ucfirst(trim($_POST['editFirstName']));
-    $lastName = ucfirst(trim($_POST['editLastName']));
-    $shortBio = ucfirst(trim($_POST['editShortBio']));
+
+    $currentAuthor = $author->getAuthorInfoById($authorId);
+
+    $firstName = ucfirst(trim($_POST['editFirstName'])) ?: $currentAuthor['first_name'];
+    $lastName = ucfirst(trim($_POST['editLastName'])) ?: $currentAuthor['last_name'];
+    $shortBio = ucfirst(trim($_POST['editShortBio'])) ?: $currentAuthor['short_bio'];
+
 
     $errors = [];
 

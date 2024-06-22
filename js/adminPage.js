@@ -51,4 +51,22 @@ document.addEventListener("DOMContentLoaded", function () {
       commentSection.classList.toggle("d-none");
     });
   }
+
+  document
+    .getElementById("deleteBookNewBtn")
+    .addEventListener("click", function () {
+      Swal.fire({
+        title: "Are you sure?",
+        text: "All notes and comments attached to this book will be deleted!",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes, delete it!",
+      }).then((result) => {
+        if (result.isConfirmed) {
+          document.getElementById("editDeleteBookForm").submit();
+        }
+      });
+    });
 });

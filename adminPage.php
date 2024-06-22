@@ -44,14 +44,15 @@ $allDeniedComments = $comments->getAllDeniedComments();
         />
         <style>
           /*
-      .centered-form {
-        height: 80vh;
-      }
-        */
-      img {
-        width: 15%;
-      }
-    </style>
+          .centered-form {
+            height: 80vh;
+            }
+            */
+            img {
+              width: 15%;
+            }
+            </style>
+            <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     </head>
 
     <body class="bg-dark text-light">
@@ -276,6 +277,7 @@ $allDeniedComments = $comments->getAllDeniedComments();
           action="editBook.php"
           method="POST"
           class="bg-light text-dark  p-5 rounded"
+          id="editDeleteBookForm"
         >
           <h1 class="mb-5 text-center">Edit existing book</h1>
 
@@ -389,7 +391,7 @@ $allDeniedComments = $comments->getAllDeniedComments();
             unset($_SESSION['errorEditBook']['editImageUrl']); ?></small>
           </div>
           <button type="submit" class="btn btn-warning" name="editBookBtn">Edit book</button>
-          <button type="submit" class="btn btn-danger" name="deleteBookNewBtn">Delete book</button>
+          <button type="button" id="deleteBookNewBtn" class="btn btn-danger" name="deleteBookNewBtn">Delete book</button>
       </form>
       </div>
 
@@ -585,7 +587,7 @@ $allDeniedComments = $comments->getAllDeniedComments();
    
 
  
-
+    <?php include 'footer.php'; ?>
          
          <script
          src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"

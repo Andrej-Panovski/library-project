@@ -75,6 +75,14 @@ class Author{
         return $stmt->execute();
     }
 
+    public function getAuthorInfoById($authorId) {
+        $query = "SELECT id, first_name, last_name, short_bio FROM {$this->table} WHERE id = :authorId";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':authorId', $authorId, PDO::PARAM_INT);
+        $stmt->execute();
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
     public function softDeleteAuthor($authorId){
        $query = "UPDATE {$this->table} SET is_deleted = NOW() WHERE id = :authorId AND is_deleted IS NULL";
        $stmt = $this->connection->prepare($query);

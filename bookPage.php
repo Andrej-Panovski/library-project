@@ -138,6 +138,8 @@ $selectedBook = $book->getBookInfoById($bookId);
                 <?php endforeach; ?>
             </div>
 
+            <?php include 'footer.php'; ?>
+
 <script>
   const userId = <?php echo json_encode($userId);?>;
   console.log("User ID:", userId);

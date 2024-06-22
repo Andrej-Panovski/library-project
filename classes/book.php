@@ -44,7 +44,7 @@ class Book{
             INNER JOIN categories c ON b.category_id = c.id
             WHERE b.is_deleted IS NULL
         ";
-    
+        
         if ($categoryFilter) {
             $placeholders = implode(',', array_fill(0, count($categoryFilter), '?'));
             $query .= " AND c.title IN ($placeholders)";
@@ -59,30 +59,29 @@ class Book{
         }
     
         $stmt->execute();
-    
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
-    public function updateBook($bookId, $title, $authorId, $categoryId, $releaseDate, $numPages, $imageUrl){
-        $query = "UPDATE {$this->table} 
-        SET title = :title, 
-        author_id = :authorId, 
-        category_id = :categoryId, 
-        release_date = :releaseDate, 
-        num_of_pages = :numPages, 
-        image = :imageUrl
-        WHERE id = :bookId AND is_deleted IS NULL";
-        $stmt = $this->connection->prepare($query);
-        $stmt->bindParam(':bookId', $bookId);
-        $stmt->bindParam(':title', $title);
-        $stmt->bindParam(':authorId', $authorId);
-        $stmt->bindParam(':categoryId', $categoryId);
-        $stmt->bindParam(':releaseDate', $releaseDate);
-        $stmt->bindParam(':numPages', $numPages);
-        $stmt->bindParam(':imageUrl', $imageUrl);
+   public function updateBook($bookId, $title, $authorId, $categoryId, $releaseDate, $numPages, $imageUrl){
+    $query = "UPDATE {$this->table} 
+    SET title = :title, 
+    author_id = :authorId, 
+    category_id = :categoryId, 
+    release_date = :releaseDate, 
+    num_of_pages = :numPages, 
+    image = :imageUrl
+    WHERE id = :bookId AND is_deleted IS NULL";
+    $stmt = $this->connection->prepare($query);
+    $stmt->bindParam(':bookId', $bookId);
+    $stmt->bindParam(':title', $title);
+    $stmt->bindParam(':authorId', $authorId);
+    $stmt->bindParam(':categoryId', $categoryId);
+    $stmt->bindParam(':releaseDate', $releaseDate);
+    $stmt->bindParam(':numPages', $numPages);
+    $stmt->bindParam(':imageUrl', $imageUrl);
 
-        return $stmt->execute();
-    }
+    return $stmt->execute();
+}
 
     public function getBookById($bookId){
         $query = "SELECT * FROM {$this->table} WHERE id = :bookId";
@@ -94,19 +93,19 @@ class Book{
     }
 
     public function getBookInfoById($bookId){
-        $query = "SELECT b.id, b.title, b.release_date, b.num_of_pages, b.image,
+        $query = "SELECT b.id, b.title, b.release_date, b.num_of_pages, b.image, b.author_id, b.category_id,
                   a.first_name, a.last_name, a.short_bio,
                   c.title AS categoryName
                   FROM {$this->table} b
                   INNER JOIN authors a ON b.author_id = a.id
                   INNER JOIN categories c ON b.category_id = c.id
                   WHERE b.id = :bookId";
-        $stmt =  $this->connection->prepare($query);
+        $stmt = $this->connection->prepare($query);
         $stmt->bindParam('bookId', $bookId, PDO::PARAM_INT);
         $stmt->execute();
-
-        return $stmt->fetch();
-    }
+    
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }    
 
     public function getBookByName($title){
         $query = "SELECT * FROM {$this->table} WHERE title = :title";
