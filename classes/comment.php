@@ -86,7 +86,7 @@ class Comment{
     }
 
     public function getCommentInfoByUserId($userId, $bookId){
-        $query = "SELECT c.id, c.user_id, c.book_id, c.comment_text, c.approved, c.created_at, c.denied,
+        $query = "SELECT c.id AS comment_id, c.user_id, c.book_id, c.comment_text, c.approved, c.created_at, c.denied,
                   u.username, u.id,
                   b.title, b.id 
                   FROM {$this->table} c
@@ -118,7 +118,7 @@ class Comment{
         return $stmt->execute();
     }
 
-    public function deleteComment($commentId){
+    public function deleteComment($commentId){ 
         $query = "DELETE FROM {$this->table} WHERE id = :commentId";
         $stmt = $this->connection->prepare($query);
         $stmt->bindParam(':commentId', $commentId);

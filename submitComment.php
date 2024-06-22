@@ -44,6 +44,5 @@ try {
     $response['message'] = $e->getMessage();
 }
 
-// Output the response as JSON
 echo json_encode($response);
 

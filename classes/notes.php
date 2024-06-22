@@ -13,7 +13,7 @@ class Note{
         $this->connection = $this->db->getConnection();
     }
 
-    public function addNote($userId, $bookId, $note){
+    public function addNoteAndReturnId($userId, $bookId, $note) {
         $query = "INSERT INTO {$this->table} (user_id, book_id, note_text)
         VALUES (:userId, :bookId, :note)";
         $stmt = $this->connection->prepare($query);
@@ -21,7 +21,21 @@ class Note{
         $stmt->bindParam(':bookId', $bookId);
         $stmt->bindParam(':note', $note);
 
-        return $stmt->execute();
+        if ($stmt->execute()) {
+            return $this->connection->lastInsertId(); // Fetch the last inserted ID
+        } else {
+            return false;
+        }
+    }
+
+    public function getNoteId($noteText){
+        $query = "SELECT id FROM {$this->table} WHERE note_text = :noteText";
+        $stmt = $this->connection->prepare($query);
+        $stmt->bindParam(':noteText', $noteText);
+        $stmt->execute();
+
+        $result = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $result ? $result['id'] : null;
     }
 
     public function getNoteByBookId($bookId){
@@ -50,8 +64,8 @@ class Note{
         return $stmt->execute();
     }
 
-    public function getNotesByUserAndBook($username, $bookId){
-        $query = "SELECT {$this->table}.*, users.username
+    public function getNotesByUserAndBook($username, $bookId) {
+        $query = "SELECT {$this->table}.id AS noteId, {$this->table}.note_text 
                   FROM {$this->table}
                   JOIN users ON {$this->table}.user_id = users.id
                   WHERE users.username = :username AND {$this->table}.book_id = :bookId";
@@ -60,6 +74,6 @@ class Note{
         $stmt->bindParam(':bookId', $bookId);
         $stmt->execute();
 
-        return $stmt->fetchAll();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 }
