@@ -18,6 +18,7 @@ if(isset($_SESSION['username'])){
     //$userId = $_SESSION['userId'];
     $userId = $user->getUserId($username);
     $userNotes = $note->getNotesByUserAndBook($username, $bookId);
+
     $usersComment = $comment->getCommentInfoByUserId($userId, $bookId);
 }else{
     $loggedIn = false;
@@ -87,6 +88,17 @@ $selectedBook = $book->getBookInfoById($bookId);
                                 </form>
                                 <p id="commentStatus"></p>
                               </div>
+
+                              <div id="noteContainer">
+                                <h3>Add a note</h3>
+                                <form id="noteAddForm">
+                                  <textarea name="noteText" class="form-control noteText"></textarea> 
+                                  <button class="btn btn-primary" type="submit">Submit</button>
+                                </form>
+                                <div id="notesList">
+
+                                </div>
+                              </div>
                      <?php }
                       ?>
                     </div>
@@ -94,16 +106,21 @@ $selectedBook = $book->getBookInfoById($bookId);
                     </div>
                 </div>
         </div>
+
+       
+        </div>
         <!---comments--->
         <h1>Comments</h1>
-        <?php if((isset($_SESSION['username'])) && ($usersComment['username'] == $username)) { ?>
+        <?php if($loggedIn && ($usersComment['username'] === $username)) { ?>
                    <div class="comment bg-secondary text-dark p-3 my-3 mx-2 rounded row">
                         <h3> <?= $username  ?> for book <?= $selectedBook['title'] ?> said:</h3>
+                        <p><?= $usersComment['comment_id'] ?></p>
                         <p><i><?= $usersComment['comment_text'] ?></i></p>
                         <small><?=  $usersComment['created_at'] ?></small>
                         <small><?=  $usersComment['approved'] ? 'Approved' : 'Denied' ?> </small>
                         <form action="deleteComment.php" method="POST" class="mt-3">
-                            <input type="hidden" name="commentId" value="<?= $usersComment['id'] ?>" />
+                            <input type="hidden" name="bookId" value="<?= $bookId ?>" />
+                            <input type="hidden" name="commentId" value="<?= $usersComment['comment_id'] ?>" />
                           <button type="submit" name="deleteComment" class="btn btn-danger">Delete</button>
                         </form>
                     </div>
@@ -117,40 +134,20 @@ $selectedBook = $book->getBookInfoById($bookId);
                         <h3><?= $comment['username']; ?> for book <?= $selectedBook['title']?> said:</h3>
                         <p><i>"<?= $comment['comment_text']; ?>"</i></p>
                         <small><?= $comment['created_at']; ?></small>
-                        <form action="managePendingComment.php" method="POST" class="mt-3">
-                            <input type="hidden" name="commentId" value="<?= $comment['id']; ?>" />
-                         <?php if (isset($_SESSION['username'])){ 
-                          echo $username === $comment['username'] ? '<button type="submit" name="denyComment" class="btn btn-danger">Deny</button>' : ''; }?>
-                        </form>
                     </div>
                 <?php endforeach; ?>
             </div>
-    
-         <!---notes--->
-        <!--code here...--->
 
-
-
-        <!-- <div class="add-note">
-       
-              <div id="noteContainer">
-                      <h3>Add a note</h3>
-                      <form id="noteAddForm">
-                        <textarea id="noteText" class="form-control"></textarea> 
-                        <button class="btn btn-success" type="submit">Submit</button>
-                      </form>
-                      <p id="noteStatus"></p>
-   ?>
-        </div>
-    </div> -->
-
-
-
-
+<script>
+  const userId = <?php echo json_encode($userId);?>;
+  console.log("User ID:", userId);
+</script>
     <script>
-      const bookId = <?php echo json_encode($bookId)?>
+      const bookId = <?php echo json_encode($bookId);?>;
+      console.log("PHP bookId:", bookId);
     </script>
     <script src="./js/commentAdd.js"></script>
+    <script src="./js/noteAdd.js"></script>
         
         <!-- Bootstrap JavaScript Libraries -->
         <script

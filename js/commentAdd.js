@@ -1,3 +1,6 @@
+console.log("commentAdd.js is loaded");
+console.log("Book ID:", bookId);
+
 document.addEventListener("DOMContentLoaded", function () {
   const commentAddForm = document.getElementById("commentAddForm");
   const commentText = document.getElementById("commentText");
