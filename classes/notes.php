@@ -22,7 +22,7 @@ class Note{
         $stmt->bindParam(':note', $note);
 
         if ($stmt->execute()) {
-            return $this->connection->lastInsertId(); // Fetch the last inserted ID
+            return $this->connection->lastInsertId();
         } else {
             return false;
         }

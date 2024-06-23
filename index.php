@@ -67,10 +67,10 @@ if(isset($_SESSION['username'])){
 
 <h1 class="text-center my-5">Welcome, <br> <?php echo isset($_SESSION['username']) ? $_SESSION['username'] . '!' : 'Log in for the full experience!' ?></h1>
 
-<div class="container categories my-5 row">
+<div class="container categories my-5 row ">
     <div >
-        <p>Select a category:</p>
-        <form class="row" id="categoriesForm">
+        <form class="row justify-content-center" id="categoriesForm">
+            <p class="mx-2 container">Select a category:</p>
             <?php
             foreach ($allCategories as $category) {
                 echo '<div class="col-1 mb-3 mx-2">
@@ -87,12 +87,12 @@ if(isset($_SESSION['username'])){
     </div>
 </div>
 
-<div class="container my-5 row" id="booksContainer">
+<div class="d-flex flex-wrap container  my-5 " id="booksContainer">
     <div class="row">
         <?php
         foreach ($allBooks as $book) {
             echo '
-            <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+            <div class="col-sm-6 col-md-4 mx-2 col-lg-3 mb-4">
                 <a class="card" href="bookPage.php?id=' . $book['id'] . '" class="card-link" data-categories="' . $book['categoryName'] . '">
                     <div class="card" id="book-' . $book['id'] . '">
                         <img src="' . $book['image'] . '" class="card-img-top" alt="Cover">
@@ -113,7 +113,7 @@ if(isset($_SESSION['username'])){
 <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
 <script>
-    // Function to fetch filtered books based on selected categories
+
     function updateBooks() {
         const selectedCategories = [];
         document.querySelectorAll('input[name="categories[]"]:checked').forEach((checkbox) => {
@@ -140,10 +140,9 @@ if(isset($_SESSION['username'])){
         });
     }
 
-    // Function to display books in the container
     function displayBooks(books) {
         const booksContainer = document.getElementById('booksContainer');
-        booksContainer.innerHTML = ''; // Clear the existing books
+        booksContainer.innerHTML = ''; 
 
         books.forEach(book => {
             const bookElement = document.createElement('div');
@@ -163,12 +162,10 @@ if(isset($_SESSION['username'])){
         });
     }
 
-    // Initial load to fetch all books
     document.addEventListener('DOMContentLoaded', () => {
         updateBooks();
     });
 
-    // Event listener for checkbox changes to update books
     document.querySelectorAll('input[name="categories[]"]').forEach((checkbox) => {
         checkbox.addEventListener('change', updateBooks);
     });

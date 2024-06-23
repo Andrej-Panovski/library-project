@@ -9,10 +9,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     $book = new Book();
     $bookId = $_POST['editChooseBook'];
     $currentBook = $book->getBookInfoById($bookId);
+    $actionType = $_POST['actionType'];
 
     $title = ucfirst(trim($_POST['editTitle'])) ?: $currentBook['title'];
-    $authorSelect = $_POST['editAuthorForBookSelect'] ?? $currentBook['author_id']; // Using null coalescing operator
-    $categorySelect = $_POST['editCategoryForBookSelect'] ?? $currentBook['category_id']; // Using null coalescing operator
+    $authorSelect = $_POST['editAuthorForBookSelect'] ?? $currentBook['author_id'];
+    $categorySelect = $_POST['editCategoryForBookSelect'] ?? $currentBook['category_id']; 
     $releaseDate = $_POST['editReleaseDate'] ?: $currentBook['release_date'];
     $numberOfPages = $_POST['editNumberOfPages'] ?: $currentBook['num_of_pages'];
     $imageUrl = $_POST['editImageUrl'] ?: $currentBook['image'];
@@ -70,8 +71,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         exit();
     }
 
-    if(isset($_POST['deleteBookNewBtn'])){
+    if($actionType === 'delete'){
 
+     
         if(empty($bookId)){
             $errors['editBookSelect'] = "Please choose a Book";
         }

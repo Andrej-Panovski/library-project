@@ -3,7 +3,6 @@ document.addEventListener("DOMContentLoaded", function () {
   const noteText = document.querySelector(".noteText");
   const notesList = document.getElementById("notesList");
 
-  // Fetch and display notes on page load
   fetchAndDisplayNotes();
 
   if (noteForm) {
@@ -11,7 +10,11 @@ document.addEventListener("DOMContentLoaded", function () {
       event.preventDefault();
       const text = noteText.value.trim();
       if (text === "") {
-        alert("Please enter a private note.");
+        Swal.fire({
+          icon: "error",
+          title: "Oops...",
+          text: "Please enter a private note.",
+        });
         return;
       }
       const bookId = getBookId();
@@ -25,12 +28,20 @@ document.addEventListener("DOMContentLoaded", function () {
         .then((response) => response.json())
         .then((data) => {
           if (data.success) {
-            alert("Private note submitted successfully");
-            addNoteToPage(text, data.noteId); // Add note to page
-            saveNoteLocally(data.noteId, text, getUserId(), bookId); // Save note locally
-            noteText.value = ""; // Clear the textarea after submitting
+            Swal.fire({
+              icon: "success",
+              title: "Success",
+              text: "Private note submitted successfully",
+            });
+            addNoteToPage(text, data.noteId);
+            saveNoteLocally(data.noteId, text, getUserId(), bookId);
+            noteText.value = "";
           } else {
-            alert("Error submitting private note.");
+            Swal.fire({
+              icon: "error",
+              title: "Oops...",
+              text: "Error submitting private note.",
+            });
           }
         })
         .catch((error) => {
@@ -40,12 +51,10 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function getBookId() {
-    // Replace with your logic to get bookId
     return bookId;
   }
 
   function getUserId() {
-    // Replace with your logic to get userId
     return userId;
   }
 
@@ -70,16 +79,14 @@ document.addEventListener("DOMContentLoaded", function () {
     const form = noteDiv.querySelector("form");
     const editButton = noteDiv.querySelector(".btn-warning");
 
-    // Add event listener for the delete button
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       const hiddenInput = form.querySelector('input[name="noteId"]');
       const noteId = hiddenInput.value;
-      deleteNoteLocally(noteId, getUserId(), getBookId()); // Remove note from local storage
-      deleteNoteFromServer(noteId, noteDiv); // Remove note from server
+      deleteNoteLocally(noteId, getUserId(), getBookId());
+      deleteNoteFromServer(noteId, noteDiv);
     });
 
-    // Add event listener for the edit button
     editButton.addEventListener("click", function () {
       editNote(noteId, noteDiv.querySelector("p"));
     });
@@ -96,10 +103,9 @@ document.addEventListener("DOMContentLoaded", function () {
       .then((data) => {
         if (data.success) {
           data.notes.forEach((note) => {
-            // Check if the note belongs to the current user and book
             if (note.userId === userId && note.bookId === bookId) {
               addNoteToPage(note.text, note.id);
-              saveNoteLocally(note.id, note.text, userId, bookId); // Save fetched notes locally
+              saveNoteLocally(note.id, note.text, userId, bookId);
             }
           });
         } else {
@@ -110,7 +116,6 @@ document.addEventListener("DOMContentLoaded", function () {
         console.error("Error:", error);
       });
 
-    // Retrieve and display notes from local storage
     const localNotes = getLocalNotes(userId, bookId);
     if (localNotes) {
       localNotes.forEach((note) => {
@@ -156,10 +161,18 @@ document.addEventListener("DOMContentLoaded", function () {
       .then((response) => response.json())
       .then((data) => {
         if (data.success) {
-          alert("Note deleted successfully");
-          notesList.removeChild(noteDiv); // Remove note from the DOM
+          Swal.fire({
+            icon: "success",
+            title: "Success",
+            text: "Note deleted successfully",
+          });
+          notesList.removeChild(noteDiv);
         } else {
-          alert("Error deleting note.");
+          Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: "Error deleting note.",
+          });
         }
       })
       .catch((error) => {
@@ -168,29 +181,56 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   function editNote(noteId, noteContent) {
-    const newText = prompt("Edit your note:", noteContent.textContent);
-    if (newText && newText.trim() !== "") {
-      fetch("editNote.php", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: `noteId=${noteId}&noteText=${encodeURIComponent(newText)}`,
-      })
-        .then((response) => response.json())
-        .then((data) => {
-          if (data.success) {
-            alert("Note edited successfully");
-            noteContent.textContent = newText;
-            updateLocalNoteText(noteId, newText); // Update note text in local storage
-          } else {
-            alert("Error editing note: " + data.message);
-          }
+    Swal.fire({
+      title: "Edit your note",
+      input: "text",
+      inputValue: noteContent.textContent,
+      showCancelButton: true,
+      confirmButtonText: "Save",
+      cancelButtonText: "Cancel",
+      inputValidator: (value) => {
+        if (!value.trim()) {
+          return "Note text cannot be empty";
+        }
+      },
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const newText = result.value;
+        fetch("editNote.php", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: `noteId=${noteId}&noteText=${encodeURIComponent(newText)}`,
         })
-        .catch((error) => {
-          console.error("Error:", error);
-        });
-    }
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.success) {
+              Swal.fire({
+                icon: "success",
+                title: "Success",
+                text: "Note edited successfully",
+              });
+              noteContent.textContent = newText;
+              updateLocalNoteText(noteId, newText);
+            } else {
+              Swal.fire({
+                icon: "error",
+                title: "Oops...",
+                text: "Error editing note: " + data.message,
+              });
+            }
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+            Swal.fire({
+              icon: "error",
+              title: "Oops...",
+              text: "Something went wrong!",
+            });
+          });
+      }
+    });
   }
 
   function updateLocalNoteText(noteId, newText) {

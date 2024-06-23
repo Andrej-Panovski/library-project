@@ -14,7 +14,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
     if(empty($categoryName)){
         $errors['categoryName'] = "Category can't be empty.";
-    } else if(!preg_match('/^[a-zA-Z]+$/', $categoryName)){
+    } else if(!preg_match('/^[a-zA-Z ]+$/', $categoryName)){
         $errors['categoryName'] = "Category should only contain letters.";
     } else if(strlen($categoryName) < 3){
         $errors['categoryName'] = "Category needs to be atleast 3 charachters long.";

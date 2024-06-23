@@ -1,5 +1,5 @@
-<div id="footer" class="text-center py-5 bg-secondary">
-    <h4 id="quote">Loading quote...</h4>
+<div id="footer" class="text-center py-4 px-3 bg-secondary mt-5">
+    <h4 id="quote" class="font-italic">Loading quote...</h4>
 </div>
 <script>
     document.addEventListener('DOMContentLoaded', function() {

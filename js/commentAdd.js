@@ -13,7 +13,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
       const text = commentText.value.trim();
       if (text === "") {
-        alert("Please enter a comment");
+        Swal.fire({
+          icon: "error",
+          title: "Error",
+          text: "Please enter a comment",
+        });
         return;
       }
 
@@ -30,8 +34,11 @@ document.addEventListener("DOMContentLoaded", function () {
         .then((response) => response.json())
         .then((data) => {
           if (data.success) {
-            commentStatus.textContent =
-              "Comment added successfully, awaiting Admin approval.";
+            Swal.fire({
+              icon: "success",
+              title: "Comment added successfully",
+              text: "Awaiting admin approval",
+            });
           } else {
             commentStatus.textContent =
               "Error submitting comment: " + data.message;

@@ -390,6 +390,9 @@ $allDeniedComments = $comments->getAllDeniedComments();
             <small><?= isset($_SESSION['errorEditBook']['editImageUrl']) ? $_SESSION['errorEditBook']['editImageUrl'] : '';
             unset($_SESSION['errorEditBook']['editImageUrl']); ?></small>
           </div>
+
+          <input type="hidden" id="actionType" name="actionType" value="delete">
+
           <button type="submit" class="btn btn-warning" name="editBookBtn">Edit book</button>
           <button type="button" id="deleteBookNewBtn" class="btn btn-danger" name="deleteBookNewBtn">Delete book</button>
       </form>
