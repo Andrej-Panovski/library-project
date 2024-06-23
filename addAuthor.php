@@ -16,7 +16,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
     if(empty($firstName)){
         $errors['firstName'] = "First name can't be empty.";
-    } else if(!preg_match('/^[a-zA-Z]+$/', $firstName)){
+    } else if(!preg_match('/^[a-zA-Z ]+$/', $firstName)){
         $errors['firstName'] = "First name should only contain letters.";
     } else if(strlen($firstName) < 3){
         $errors['firstName'] = "First name needs to be atleast 3 charachters long.";
@@ -24,7 +24,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
     if(empty($lastName)){
         $errors['lastName'] = "Last name can't be empty.";
-    } else if(!preg_match('/^[a-zA-Z]+$/', $lastName)){
+    } else if(!preg_match('/^[a-zA-Z ]+$/', $lastName)){
         $errors['lastName'] = "Last name should only contain letters.";
     } else if(strlen($lastName) < 3){
         $errors['lastName'] = "Last name needs to be atleast 3 charachters long.";

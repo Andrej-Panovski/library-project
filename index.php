@@ -49,7 +49,7 @@ if(isset($_SESSION['username'])){
     </head>
 
     <body class="bg-dark text-light">
-    <nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
+<nav class="navbar navbar-expand-lg navbar-dark bg-secondary">
     <div class="container-fluid">
         <a class="navbar-brand" href="index.php">
             <img src="./images/Brainster.co_.png" alt="LOGO" />
@@ -65,62 +65,110 @@ if(isset($_SESSION['username'])){
     </div>
 </nav>
 
-    <h1 class="text-center my-5">Welcome, <br> <?php echo isset($_SESSION['username']) ? $_SESSION['username'] . '!' : 'Log in for the full experience!' ?></h1>
+<h1 class="text-center my-5">Welcome, <br> <?php echo isset($_SESSION['username']) ? $_SESSION['username'] . '!' : 'Log in for the full experience!' ?></h1>
 
-    <div class="container categories my-5">
-    <div class="row">
-        <p>Select a category:</p>
-        <?php
-        foreach($allCategories as $category){
-            echo '<div class="col-1 mb-3">
-                    <div class="form-check">
-                        <input class="form-check-input" type="checkbox" name="categories[]" value="' . $category['title'] . '" id="category_' . $category['id'] . '" onchange="updateBooks()">
-                        <label class="form-check-label" for="category_' . $category['id'] . '">
-                            ' . $category['title'] . '
-                        </label>
-                    </div>
-                  </div>';
-        }
-        ?> 
+<div class="container categories my-5 row ">
+    <div >
+        <form class="row justify-content-center" id="categoriesForm">
+            <p class="mx-2 container">Select a category:</p>
+            <?php
+            foreach ($allCategories as $category) {
+                echo '<div class="col-1 mb-3 mx-2">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="categories[]" value="' . $category['title'] . '" id="category_' . $category['id'] . '" onchange="updateBooks()">
+                            <label class="form-check-label" for="category_' . $category['id'] . '">
+                                ' . $category['title'] . '
+                            </label>
+                        </div>
+                      </div>';
+            }
+            ?> 
+        </form>
     </div>
 </div>
 
-
-    <div class="container my-5">
-        <div class="row">
-            <?php
-            foreach ($allBooks as $book) {
-                echo '
-                <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
-                    <a class="card" href="bookPage.php?id=' . $book['id'] . '" class="card-link" data-categories="' . $book['categoryName'] . '">
-                        <div class="card" id="book-' . $book['id'] . '">
-                            <img src="' . $book['image'] . '" class="card-img-top" alt="Cover">
-                            <div class="card-body">
-                                <h5 class="card-title">' . $book['title'] . '</h5>
-                                <p class="card-text">Category: ' . $book['categoryName'] . '</p>
-                            </div>
+<div class="d-flex flex-wrap container  my-5 " id="booksContainer">
+    <div class="row">
+        <?php
+        foreach ($allBooks as $book) {
+            echo '
+            <div class="col-sm-6 col-md-4 mx-2 col-lg-3 mb-4">
+                <a class="card" href="bookPage.php?id=' . $book['id'] . '" class="card-link" data-categories="' . $book['categoryName'] . '">
+                    <div class="card" id="book-' . $book['id'] . '">
+                        <img src="' . $book['image'] . '" class="card-img-top" alt="Cover">
+                        <div class="card-body">
+                            <h5 class="card-title">' . $book['title'] . '</h5>
+                            <p class="card-text">Category: ' . $book['categoryName'] . '</p>
                         </div>
-                    </a>
-                </div>';
-            }
-            ?>
-        </div>
+                    </div>
+                </a>
+            </div>';
+        }
+        ?>
     </div>
+</div>
 
+<?php include 'footer.php'; ?>
 
-        
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+<script>
 
-        <!-- Bootstrap JavaScript Libraries -->
-        <script
-            src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
-            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
-            crossorigin="anonymous"
-        ></script>
+    function updateBooks() {
+        const selectedCategories = [];
+        document.querySelectorAll('input[name="categories[]"]:checked').forEach((checkbox) => {
+            selectedCategories.push(checkbox.value);
+        });
 
-        <script
-            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
-            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
-            crossorigin="anonymous"
-        ></script>
-    </body>
+        fetch('getFilteredBooks.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ categories: selectedCategories })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                displayBooks(data.books);
+            } else {
+                console.error("Error fetching filtered books:", data.message);
+            }
+        })
+        .catch(error => {
+            console.error("Error:", error);
+        });
+    }
+
+    function displayBooks(books) {
+        const booksContainer = document.getElementById('booksContainer');
+        booksContainer.innerHTML = ''; 
+
+        books.forEach(book => {
+            const bookElement = document.createElement('div');
+            bookElement.className = 'col-sm-6 col-md-4 col-lg-3 mb-4';
+            bookElement.innerHTML = `
+                <a class="card" href="bookPage.php?id=${book.id}" class="card-link" data-categories="${book.categoryName}">
+                    <div class="card" id="book-${book.id}">
+                        <img src="${book.image}" class="card-img-top" alt="Cover">
+                        <div class="card-body">
+                            <h5 class="card-title">${book.title}</h5>
+                            <p class="card-text">Category: ${book.categoryName}</p>
+                        </div>
+                    </div>
+                </a>
+            `;
+            booksContainer.appendChild(bookElement);
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateBooks();
+    });
+
+    document.querySelectorAll('input[name="categories[]"]').forEach((checkbox) => {
+        checkbox.addEventListener('change', updateBooks);
+    });
+</script>
+</body>
 </html>

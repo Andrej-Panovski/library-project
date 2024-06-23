@@ -55,6 +55,7 @@ $selectedBook = $book->getBookInfoById($bookId);
         width: 15%;
       }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </head>
 
     <body class="bg-dark text-light">
@@ -111,7 +112,7 @@ $selectedBook = $book->getBookInfoById($bookId);
         </div>
         <!---comments--->
         <h1>Comments</h1>
-        <?php if($loggedIn && ($usersComment['username'] === $username)) { ?>
+        <?php if($loggedIn && is_array($usersComment) && ($usersComment['username'] === $username)) { ?>
                    <div class="comment bg-secondary text-dark p-3 my-3 mx-2 rounded row">
                         <h3> <?= $username  ?> for book <?= $selectedBook['title'] ?> said:</h3>
                         <p><?= $usersComment['comment_id'] ?></p>
@@ -137,6 +138,8 @@ $selectedBook = $book->getBookInfoById($bookId);
                     </div>
                 <?php endforeach; ?>
             </div>
+
+            <?php include 'footer.php'; ?>
 
 <script>
   const userId = <?php echo json_encode($userId);?>;

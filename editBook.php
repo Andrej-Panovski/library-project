@@ -1,27 +1,29 @@
 <?php
 
-//session_start();
+
 
 require_once './classes/autoload.php';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST'){
 
     $book = new Book();
-
     $bookId = $_POST['editChooseBook'];
-    $title = ucfirst(trim($_POST['editTitle']));
-    $authorSelect = $_POST['editAuthorForBookSelect'];
-    $categorySelect = $_POST['editCategoryForBookSelect'];
-    $releaseDate = $_POST['editReleaseDate'];
-    $numberOfPages = $_POST['editNumberOfPages'];
-    $imageUrl = $_POST['editImageUrl'];
+    $currentBook = $book->getBookInfoById($bookId);
+    $actionType = $_POST['actionType'];
+
+    $title = ucfirst(trim($_POST['editTitle'])) ?: $currentBook['title'];
+    $authorSelect = $_POST['editAuthorForBookSelect'] ?? $currentBook['author_id'];
+    $categorySelect = $_POST['editCategoryForBookSelect'] ?? $currentBook['category_id']; 
+    $releaseDate = $_POST['editReleaseDate'] ?: $currentBook['release_date'];
+    $numberOfPages = $_POST['editNumberOfPages'] ?: $currentBook['num_of_pages'];
+    $imageUrl = $_POST['editImageUrl'] ?: $currentBook['image'];
 
     $errors = [];
 
     if(isset($_POST['editBookBtn'])){
 
         if(empty($bookId)){
-            $errors['editBookSelect'] = "Please choose an Book";
+            $errors['editBookSelect'] = "Please choose a Book";
         }
     
         if(empty($title)){
@@ -63,14 +65,15 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         if($edited){
             $_SESSION['successEditBook'] = 'Book edited successfully!';
         }else{
-            $_SESSION['errorEditBook'] = ['book' => "Error creating book"];
+            $_SESSION['errorEditBook'] = ['book' => "Error editing book"];
         }
         header('Location: adminPage.php');
         exit();
     }
 
-    if(isset($_POST['deleteBookNewBtn'])){
+    if($actionType === 'delete'){
 
+     
         if(empty($bookId)){
             $errors['editBookSelect'] = "Please choose a Book";
         }
@@ -83,7 +86,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         $deleted = $book->deleteBook($bookId);
 
         if($deleted){
-            $_SESSION['successDeleteBookNew'] = 'Book deleted successully';
+            $_SESSION['successDeleteBookNew'] = 'Book deleted successfully';
         }else{
             $_SESSION['errorDeleteBookNew'] = 'Error deleting Book';
         }
@@ -92,3 +95,4 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
         exit();
     }
 }
+
