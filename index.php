@@ -23,7 +23,7 @@ if(isset($_SESSION['username'])){
 <html lang="en">
     <head>
         <title>Brainster Library</title>
-        <link rel="shortcut icon" href="./images/favicon.png" type="image/x-icon" />
+        <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon" />
         <!-- Required meta tags -->
         <meta charset="utf-8" />
         <meta

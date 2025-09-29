@@ -20,6 +20,16 @@ $allPendingComments = $comments->getAllPendingComments();
 $allApprovedComments = $comments->getAllApprovedComments();
 $allDeniedComments = $comments->getAllDeniedComments();
 
+if (!isset($_SESSION['userId'])) {
+    header("Location: loginPage.php");
+    exit;
+}
+
+if ($_SESSION['role'] !== 'admin') {
+    header("Location: index.php");
+    exit;
+}
+
 ?>
 
 

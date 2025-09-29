@@ -17,6 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
             session_start();
             $_SESSION['username'] = $userInfo['username'];
             $_SESSION['userId'] = $userInfo['id'];
+            $_SESSION['role'] = $userInfo['role'];
             if($userInfo['role'] === 'admin'){
                 header('Location: adminPage.php');
                 exit();

@@ -1,0 +1,3 @@
+-in url /adminPage.php for adminPage
+-username: user123
+-password: User#123
